@@ -101,19 +101,19 @@ const ICONS: Record<
 };
 
 const STATUS_COLORS: Record<ToastType, string> = {
-  success: '#526c4b',
+  success: 'var(--success)',
   error: '#a85751',
   warning: '#9b7d4c',
   info: '#4a6b7c',
-  upgrade: '#526c4b',
+  upgrade: 'var(--primary)',
 };
 
 const getColorConfig = (type: ToastType) => {
   const baseColor = STATUS_COLORS[type] ?? STATUS_COLORS.info;
   return {
     iconColor: baseColor,
-    bgGradient: `linear-gradient(180deg, ${baseColor}0A, ${baseColor}47)`,
-    borderGradient: `linear-gradient(180deg, ${baseColor}3D, ${baseColor}70)`,
+    bgGradient: `linear-gradient(180deg, color-mix(in srgb, ${baseColor} 4%, transparent), color-mix(in srgb, ${baseColor} 28%, transparent))`,
+    borderGradient: `linear-gradient(180deg, color-mix(in srgb, ${baseColor} 24%, transparent), color-mix(in srgb, ${baseColor} 44%, transparent))`,
   };
 };
 

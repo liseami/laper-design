@@ -60,7 +60,7 @@ const KeyboardKey = ({
         borderBottom: `${sizeConfig.borderBottom} solid var(--primary)`,
         color: 'var(--primary)',
         boxShadow:
-          'inset 0 -1px 0 rgba(82, 108, 75, 0.1), 0 1px 2px rgba(82, 108, 75, 0.15)',
+          'inset 0 -1px 0 color-mix(in srgb, var(--primary) 10%, transparent), 0 1px 2px color-mix(in srgb, var(--primary) 15%, transparent)',
       }}
     >
       {label}

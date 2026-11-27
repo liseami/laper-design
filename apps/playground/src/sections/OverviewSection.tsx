@@ -435,7 +435,7 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <Keycap color="#1a4a35">⌘K</Keycap>
+                <Keycap color="var(--primary)">⌘K</Keycap>
                 <Keycap color="#00A78E">SHIFT ⏎</Keycap>
                 <Keycap color="#E65100">24 FPS</Keycap>
                 <Keycap color="#1565C0">35MM</Keycap>

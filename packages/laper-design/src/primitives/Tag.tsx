@@ -59,12 +59,12 @@ const COLOR_STYLES: Record<TagColor, Record<TagVariant, string>> = {
   primary: {
     default: 'bg-accent text-primary',
     outlined: 'border border-primary text-primary',
-    solid: 'bg-primary text-background',
+    solid: 'bg-primary text-primary-foreground',
   },
   success: {
     default: 'bg-accent text-success',
     outlined: 'border border-success text-success',
-    solid: 'bg-success text-background',
+    solid: 'bg-success text-primary-foreground',
   },
   warning: {
     default: 'bg-warning/10 text-warning',

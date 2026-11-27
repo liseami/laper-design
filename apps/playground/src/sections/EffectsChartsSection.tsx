@@ -32,6 +32,11 @@ import {
   Waves,
 } from 'laper-design/effects';
 import { Button, SegmentedControl } from 'laper-design/primitives';
+import {
+  DEFAULT_THEME_ACCENT_HEX,
+  deriveThemeAccent,
+  normalizeHexColor,
+} from 'laper-design/tokens';
 import { SectionHeader, Specimen } from '../components/Specimen';
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -74,11 +79,10 @@ const PACING_RADAR = [
 
 const SPARK_SERIES = [14, 19, 17, 25, 31, 28, 39, 44, 42, 53, 61, 68];
 
-const GEN_COLORS = [
-  { label: 'Racing Green', hex: '#1a4a35' },
-  { label: 'Cobalt', hex: '#1565C0' },
-  { label: 'Amber', hex: '#E65100' },
-  { label: 'Plum', hex: '#7B1FA2' },
+const GEN_COLOR_PRESETS = [
+  { id: 'cobalt', label: 'Cobalt', hex: '#1565C0' },
+  { id: 'amber', label: 'Amber', hex: '#E65100' },
+  { id: 'plum', label: 'Plum', hex: '#7B1FA2' },
 ] as const;
 
 const ASPECT_CLASSES = {
@@ -156,13 +160,32 @@ const POLAR_CODE = `import { PieChart, Pie, RadarChart, Radar, RadarFrame, Chart
  * Section
  * ═══════════════════════════════════════════════════════════════════════════ */
 
-export function EffectsChartsSection() {
+export interface EffectsChartsSectionProps {
+  accentHex?: string;
+}
+
+export function EffectsChartsSection({
+  accentHex = DEFAULT_THEME_ACCENT_HEX,
+}: EffectsChartsSectionProps) {
+  const normalizedAccent = normalizeHexColor(accentHex) ?? DEFAULT_THEME_ACCENT_HEX;
+  const accentPalette = useMemo(() => deriveThemeAccent(normalizedAccent), [normalizedAccent]);
+  const wavesLineColor = `rgba(${accentPalette.dark.rgbTriplet.replace(/\s+/g, ', ')}, 0.45)`;
+
   // 01 Shader Theater — defaults to live 'aurora'
   const [shaderMode, setShaderMode] = useState<ShaderMode>('aurora');
   const webglAvailable = useMemo(() => detectWebGL(), []);
 
   // 02 CSS & Canvas Effects
-  const [genColor, setGenColor] = useState<string>(GEN_COLORS[0].hex);
+  const [genColorId, setGenColorId] = useState<'primary' | 'cobalt' | 'amber' | 'plum'>('primary');
+  const genColors = useMemo(
+    () => [
+      { id: 'primary' as const, label: 'Theme Primary', hex: accentPalette.light.primary },
+      ...GEN_COLOR_PRESETS,
+    ],
+    [accentPalette.light.primary],
+  );
+  const genColor =
+    genColors.find((c) => c.id === genColorId)?.hex ?? accentPalette.light.primary;
   const [genAspect, setGenAspect] = useState<keyof typeof ASPECT_CLASSES>('16:9');
   const [blurKey, setBlurKey] = useState(0);
   const [dotProximity, setDotProximity] = useState(140);
@@ -211,18 +234,23 @@ export function EffectsChartsSection() {
       >
         <div className="relative h-72 overflow-hidden rounded-xl border border-white/10 bg-[#090b0a]">
           {shaderMode === 'aurora' && webglAvailable && (
-            <Aurora color1="#1a4a35" color2="#34b374" intensity={1.15} isActive />
+            <Aurora
+              color1={accentPalette.light.primary}
+              color2={accentPalette.dark.primary}
+              intensity={1.15}
+              isActive
+            />
           )}
           {shaderMode === 'prismatic' && webglAvailable && (
             <PrismaticBurst
-              colors={['#1a4a35', '#34b374', '#E65100', '#1565C0']}
+              colors={[accentPalette.light.primary, accentPalette.dark.primary, '#E65100', '#1565C0']}
               intensity={1.55}
               speed={0.45}
             />
           )}
           {shaderMode === 'waves' && (
             <Waves
-              lineColor="rgba(52, 179, 116, 0.45)"
+              lineColor={wavesLineColor}
               backgroundColor="#090b0a"
               waveAmpX={28}
               waveAmpY={14}
@@ -237,7 +265,7 @@ export function EffectsChartsSection() {
               className="absolute inset-0"
               style={{
                 background:
-                  'radial-gradient(ellipse at 25% 30%, rgba(52,179,116,0.34), transparent 60%), radial-gradient(ellipse at 78% 72%, rgba(26,74,53,0.45), transparent 55%)',
+                  'radial-gradient(ellipse at 25% 30%, color-mix(in srgb, var(--tech-green) 34%, transparent), transparent 60%), radial-gradient(ellipse at 78% 72%, color-mix(in srgb, var(--primary) 45%, transparent), transparent 55%)',
               }}
             />
           )}
@@ -296,15 +324,15 @@ export function EffectsChartsSection() {
               <span className="text-xs font-semibold text-foreground">GeneratingOverlay</span>
               <div className="flex items-center gap-2">
                 <div className="flex items-center gap-1.5">
-                  {GEN_COLORS.map((c) => (
+                  {genColors.map((c) => (
                     <button
-                      key={c.hex}
+                      key={c.id}
                       type="button"
-                      onClick={() => setGenColor(c.hex)}
+                      onClick={() => setGenColorId(c.id)}
                       title={c.label}
                       aria-label={`Set overlay color ${c.label}`}
                       className={`size-4 rounded-full transition-transform hover:scale-110 ${
-                        genColor === c.hex
+                        genColorId === c.id
                           ? 'scale-110 ring-2 ring-foreground ring-offset-1 ring-offset-background'
                           : 'ring-1 ring-black/20'
                       }`}
@@ -380,7 +408,7 @@ export function EffectsChartsSection() {
                   className="pointer-events-none absolute inset-0"
                   style={{
                     backgroundImage:
-                      'radial-gradient(circle at 18% 25%, rgba(52,179,116,0.38), transparent 55%), radial-gradient(circle at 82% 75%, rgba(230,81,0,0.32), transparent 55%), radial-gradient(color-mix(in srgb, var(--foreground) 18%, transparent) 1px, transparent 1px)',
+                      'radial-gradient(circle at 18% 25%, color-mix(in srgb, var(--primary) 38%, transparent), transparent 55%), radial-gradient(circle at 82% 75%, rgba(230,81,0,0.32), transparent 55%), radial-gradient(color-mix(in srgb, var(--foreground) 18%, transparent) 1px, transparent 1px)',
                     backgroundSize: '100% 100%, 100% 100%, 10px 10px',
                   }}
                 />

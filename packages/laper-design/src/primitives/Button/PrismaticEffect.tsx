@@ -1,13 +1,20 @@
 /**
- * [INPUT]: React, framer-motion, RENDER_CAPS from ../../utils, constants, EmphasisEffect, optional lazy PrismaticBurst from ../../effects
+ * [INPUT]: React, framer-motion, RENDER_CAPS from ../../utils, tokens/themeAccent, constants, EmphasisEffect, optional lazy PrismaticBurst from ../../effects
  * [OUTPUT]: PrismaticEffect component and PrismaticEffectProps type
- * [POS]: packages/laper-design/src/primitives/Button/PrismaticEffect.tsx — WebGL prismatic surface with pure-CSS fallback
+ * [POS]: packages/laper-design/src/primitives/Button/PrismaticEffect.tsx — WebGL prismatic surface with pure-CSS fallback and live theme-accent synchronization
  * [PROTOCOL]: Update this header on change.
  */
 
-import React, { lazy, Suspense, memo } from 'react';
+import React, { lazy, Suspense, memo, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { RENDER_CAPS } from '../../utils';
+import {
+  deriveThemeAccent,
+  normalizeHexColor,
+  THEME_ACCENT_CHANGE_EVENT,
+  THEME_ACCENT_STYLE_ATTR,
+  type ThemeAccentPalette,
+} from '../../tokens/themeAccent';
 import {
   PRISMATIC_CONFIG,
   PRISMATIC_THEMES,
@@ -15,6 +22,25 @@ import {
   emphasisStyle,
 } from './constants';
 import EmphasisEffect from './EmphasisEffect';
+
+function buildAccentPrismaticColors(palette: ThemeAccentPalette): readonly string[] {
+  return [
+    '#0a0a09',
+    palette.light.primaryHover,
+    palette.light.primary,
+    palette.dark.primary,
+    palette.dark.primaryHover,
+    palette.light.primary,
+  ];
+}
+
+function readActivePrismaticColors(): readonly string[] | null {
+  if (typeof document === 'undefined') return null;
+  const styleEl = document.querySelector<HTMLStyleElement>(`style[${THEME_ACCENT_STYLE_ATTR}]`);
+  const hex = styleEl?.getAttribute(THEME_ACCENT_STYLE_ATTR);
+  if (!hex || !normalizeHexColor(hex)) return null;
+  return buildAccentPrismaticColors(deriveThemeAccent(hex));
+}
 
 interface PrismaticBurstRenderProps {
   intensity?: number;
@@ -68,6 +94,28 @@ const PrismaticEffect = memo(
     theme = 'green',
     palette: paletteProp,
   }: PrismaticEffectProps) => {
+    const usesThemeAccent = theme === 'green' && !paletteProp?.colors;
+    const [accentColors, setAccentColors] = useState<readonly string[] | null>(() =>
+      usesThemeAccent ? readActivePrismaticColors() : null,
+    );
+
+    useEffect(() => {
+      if (!usesThemeAccent || typeof window === 'undefined') return undefined;
+      const sync = (event?: Event) => {
+        const custom = event as CustomEvent<ThemeAccentPalette | null> | undefined;
+        if (custom && 'detail' in custom) {
+          setAccentColors(custom.detail ? buildAccentPrismaticColors(custom.detail) : null);
+        } else {
+          setAccentColors(readActivePrismaticColors());
+        }
+      };
+      sync();
+      window.addEventListener(THEME_ACCENT_CHANGE_EVENT, sync);
+      return () => {
+        window.removeEventListener(THEME_ACCENT_CHANGE_EVENT, sync);
+      };
+    }, [usesThemeAccent]);
+
     if (!RENDER_CAPS.allowWebGLPrismatic) {
       return (
         <span
@@ -83,7 +131,7 @@ const PrismaticEffect = memo(
     const fallbackTheme = PRISMATIC_THEMES[theme] ?? PRISMATIC_THEMES.green;
     const palette = {
       gradient: paletteProp?.gradient ?? fallbackTheme.gradient,
-      colors: paletteProp?.colors ?? fallbackTheme.colors,
+      colors: paletteProp?.colors ?? (usesThemeAccent && accentColors ? accentColors : fallbackTheme.colors),
       glow: paletteProp?.glow ?? fallbackTheme.glow,
     };
 

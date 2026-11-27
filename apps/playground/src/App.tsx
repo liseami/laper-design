@@ -6,6 +6,7 @@ import {
   Github,
   Menu,
   Moon,
+  RotateCcw,
   Search,
   Sparkles,
   Sun,
@@ -31,7 +32,18 @@ import {
   useCommandPaletteShortcut,
   type CommandPaletteGroup,
 } from 'laper-design/signature';
+import {
+  DEFAULT_THEME_ACCENT_HEX,
+  applyThemeAccent,
+  normalizeHexColor,
+  resetThemeAccent,
+} from 'laper-design/tokens';
 import { cn } from 'laper-design/utils';
+import {
+  CURATED_THEME_ACCENTS,
+  ThemeAccentPicker,
+  resolveThemeAccentName,
+} from './components/ThemeAccentPicker';
 import { AiSection } from './sections/AiSection';
 import { ColorsSection } from './sections/ColorsSection';
 import { EffectsChartsSection } from './sections/EffectsChartsSection';
@@ -51,6 +63,7 @@ import { SurfacesSection } from './sections/SurfacesSection';
 type UiFont = 'montserrat' | 'system' | 'mono';
 
 const FONT_CYCLE: readonly UiFont[] = ['montserrat', 'system', 'mono'];
+const THEME_ACCENT_STORAGE_KEY = 'laper-design-theme-accent';
 const REPO_URL = 'https://github.com/liseami/laper-design';
 
 function parseLocationHash(): { section: SectionId; anchor?: string } {
@@ -97,6 +110,15 @@ export function App() {
     const stored = window.localStorage.getItem('laper-design-font') as UiFont | null;
     return stored && FONT_CYCLE.includes(stored) ? stored : 'montserrat';
   });
+  const [accentHex, setAccentHex] = useState<string>(() => {
+    if (typeof window === 'undefined') return DEFAULT_THEME_ACCENT_HEX;
+    try {
+      const stored = window.localStorage.getItem(THEME_ACCENT_STORAGE_KEY);
+      return (stored && normalizeHexColor(stored)) || DEFAULT_THEME_ACCENT_HEX;
+    } catch {
+      return DEFAULT_THEME_ACCENT_HEX;
+    }
+  });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState('');
@@ -122,6 +144,34 @@ export function App() {
       // Ignore restricted storage contexts
     }
   }, [uiFont]);
+
+  useEffect(() => {
+    const normalized = normalizeHexColor(accentHex) ?? DEFAULT_THEME_ACCENT_HEX;
+    if (normalized.toLowerCase() === DEFAULT_THEME_ACCENT_HEX.toLowerCase()) {
+      resetThemeAccent();
+      try {
+        window.localStorage.removeItem(THEME_ACCENT_STORAGE_KEY);
+      } catch {
+        // Ignore restricted storage contexts
+      }
+    } else {
+      applyThemeAccent(normalized);
+      try {
+        window.localStorage.setItem(THEME_ACCENT_STORAGE_KEY, normalized);
+      } catch {
+        // Ignore restricted storage contexts
+      }
+    }
+  }, [accentHex]);
+
+  const handleAccentChange = useCallback((hex: string) => {
+    const normalized = normalizeHexColor(hex);
+    if (normalized) setAccentHex(normalized);
+  }, []);
+
+  const handleAccentReset = useCallback(() => {
+    setAccentHex(DEFAULT_THEME_ACCENT_HEX);
+  }, []);
 
   const navigateTo = useCallback((section: SectionId, anchor?: string) => {
     setActive(section);
@@ -217,6 +267,10 @@ export function App() {
       };
     });
 
+    const isAccentCustomized =
+      accentHex.toLowerCase() !== DEFAULT_THEME_ACCENT_HEX.toLowerCase();
+    const activeAccentName = resolveThemeAccentName(accentHex);
+
     const prefItems = [
       {
         key: 'pref-theme',
@@ -251,6 +305,38 @@ export function App() {
           setPaletteQuery('');
         },
       },
+      ...(isAccentCustomized
+        ? [
+            {
+              key: 'pref-accent-reset',
+              title: 'Reset Theme Accent to Racing Green',
+              description: `Restore default #1a4a35 / #34b374 tokens (current: ${activeAccentName})`,
+              icon: <RotateCcw size={14} className="text-primary" />,
+              onSelect: () => {
+                handleAccentReset();
+                setPaletteOpen(false);
+                setPaletteQuery('');
+              },
+            },
+          ]
+        : []),
+      ...CURATED_THEME_ACCENTS.map((preset) => ({
+        key: `pref-accent-${preset.id}`,
+        title: `Theme Accent: ${preset.name}`,
+        description: `Re-theme all light & dark tokens to ${preset.hex.toUpperCase()}`,
+        icon: (
+          <span
+            aria-hidden="true"
+            className="size-3.5 rounded-full ring-1 ring-black/20 dark:ring-white/25"
+            style={{ backgroundColor: preset.hex }}
+          />
+        ),
+        onSelect: () => {
+          handleAccentChange(preset.hex);
+          setPaletteOpen(false);
+          setPaletteQuery('');
+        },
+      })),
     ].filter((item) => matches(`${item.title} ${item.description}`.toLowerCase()));
 
     const out: CommandPaletteGroup[] = [];
@@ -264,7 +350,17 @@ export function App() {
       out.push({ key: 'preferences', label: 'Studio Controls', items: prefItems });
     }
     return out;
-  }, [paletteQuery, dark, caretEnabled, uiFont, navigateTo, cycleFont]);
+  }, [
+    paletteQuery,
+    dark,
+    caretEnabled,
+    uiFont,
+    accentHex,
+    navigateTo,
+    cycleFont,
+    handleAccentChange,
+    handleAccentReset,
+  ]);
 
   const renderSection = () => {
     switch (active) {
@@ -283,7 +379,7 @@ export function App() {
       case 'ai':
         return <AiSection />;
       case 'effects-charts':
-        return <EffectsChartsSection />;
+        return <EffectsChartsSection accentHex={accentHex} />;
     }
   };
 
@@ -351,6 +447,14 @@ export function App() {
           </div>
         ))}
       </nav>
+
+      {/* Live Theme Accent Switcher (Sidebar Inline Card) */}
+      <ThemeAccentPicker
+        variant="sidebar"
+        value={accentHex}
+        onChange={handleAccentChange}
+        onReset={handleAccentReset}
+      />
 
       {/* Clean Ticket Stub Footer (zero duplicate theme/GitHub controls) */}
       <div className="border-t border-dashed border-hairline-strong px-3.5 py-3">
@@ -430,6 +534,12 @@ export function App() {
                 label="Cycle UI Font"
                 hint={uiFont}
                 onClick={cycleFont}
+              />
+              <ThemeAccentPicker
+                variant="rail"
+                value={accentHex}
+                onChange={handleAccentChange}
+                onReset={handleAccentReset}
               />
             </NavRailGroup>
           </NavRail>

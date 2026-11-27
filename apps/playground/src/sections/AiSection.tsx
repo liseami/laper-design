@@ -47,7 +47,7 @@ const PIXEL_VARIANTS: readonly PixelLoaderVariant[] = ['drive', 'dots', 'orbit',
 
 const PIXEL_ACCENTS = [
   { label: 'Foreground', color: 'var(--foreground)' },
-  { label: 'Racing Green', color: '#1a4a35' },
+  { label: 'Theme Primary', color: 'var(--primary)' },
   { label: 'Cobalt', color: '#1565C0' },
   { label: 'Amber', color: '#E65100' },
   { label: 'Plum', color: '#7B1FA2' },
@@ -424,7 +424,7 @@ export function AiSection() {
 
                 {phase === 'done' && (
                   <div className="flex flex-wrap items-center gap-1.5 border-t border-hairline pt-3">
-                    <EntityChip name="Elena Vance" color="#1a4a35" />
+                    <EntityChip name="Elena Vance" color="var(--primary)" />
                     <EntityChip name="Rainy Diner" color="#1565C0" />
                     <ValuePill tone="primary">SC-07</ValuePill>
                     <ValuePill tone="success">−22 words</ValuePill>

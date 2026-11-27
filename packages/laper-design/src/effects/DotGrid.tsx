@@ -1,5 +1,5 @@
 /**
- * [INPUT]: react · ../utils (createFrameTask, isDarkMode, subscribeDarkMode)
+ * [INPUT]: react · ../tokens/themeAccent (THEME_ACCENT_CHANGE_EVENT) · ../utils (createFrameTask, isDarkMode, subscribeDarkMode)
  * [OUTPUT]: DotGrid interactive Canvas 2D dot matrix background + DotGridProps + DotGridStore
  * [POS]: packages/laper-design/src/effects/DotGrid.tsx — offscreen single-cell pattern tiling with optional proximity glow
  * [PROTOCOL]: Update this header on change.
@@ -13,8 +13,10 @@ import React, {
   useEffect,
   useMemo,
   useRef,
+  useState,
   useSyncExternalStore,
 } from 'react';
+import { THEME_ACCENT_CHANGE_EVENT } from '../tokens/themeAccent';
 import { createFrameTask, isDarkMode, subscribeDarkMode } from '../utils';
 
 const getServerDarkMode = () => false;
@@ -80,7 +82,26 @@ const GRID_LIMITS = {
 };
 
 const { DOT_SIZE: dotSize, GAP: gap } = DOT_GRID_SPEC;
-const activeRgb = hexToRgb(DOT_GRID_SPEC.ACTIVE_COLOR);
+const fallbackActiveRgb = hexToRgb(DOT_GRID_SPEC.ACTIVE_COLOR);
+
+function readPrimaryRgb(): RgbColor {
+  if (typeof document === 'undefined' || typeof getComputedStyle !== 'function') {
+    return fallbackActiveRgb;
+  }
+  const styles = getComputedStyle(document.documentElement);
+  const triplet = styles.getPropertyValue('--primary-rgb').trim();
+  if (triplet) {
+    const parts = triplet.split(/\s+/).map(Number);
+    if (parts.length === 3 && parts.every(Number.isFinite)) {
+      return { r: parts[0]!, g: parts[1]!, b: parts[2]! };
+    }
+  }
+  const hex = styles.getPropertyValue('--primary').trim();
+  if (/^#([a-f\d]{6})$/i.test(hex)) {
+    return hexToRgb(hex);
+  }
+  return fallbackActiveRgb;
+}
 
 export interface DotGridViewportState {
   viewport: {
@@ -112,6 +133,17 @@ const DotGridPure = React.memo(({
 }: DotGridPureProps) => {
   const isDark = useIsDarkMode();
   const baseColor = isDark ? DOT_GRID_SPEC.DARK_COLOR : DOT_GRID_SPEC.LIGHT_COLOR;
+  const [activeRgb, setActiveRgb] = useState<RgbColor>(() => readPrimaryRgb());
+
+  useEffect(() => {
+    setActiveRgb(readPrimaryRgb());
+    if (typeof window === 'undefined') return undefined;
+    const handleAccentChange = () => setActiveRgb(readPrimaryRgb());
+    window.addEventListener(THEME_ACCENT_CHANGE_EVENT, handleAccentChange);
+    return () => {
+      window.removeEventListener(THEME_ACCENT_CHANGE_EVENT, handleAccentChange);
+    };
+  }, [isDark]);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const gridMetaRef = useRef({
@@ -284,7 +316,7 @@ const DotGridPure = React.memo(({
         ctx.fill();
       }
     }
-  }, [baseColor, baseRgb, proximity]);
+  }, [activeRgb, baseColor, baseRgb, proximity]);
 
   useEffect(() => {
     if (proximity <= 0) {

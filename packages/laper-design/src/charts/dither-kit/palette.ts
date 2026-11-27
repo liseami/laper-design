@@ -1,11 +1,12 @@
 /**
- * [INPUT]: CSS custom properties --laper-dither-*-{fill,line,star} · ../../utils/darkMode (subscribeDarkMode, SSR-safe)
+ * [INPUT]: CSS custom properties --laper-dither-*-{fill,line,star} · ../../utils/darkMode (subscribeDarkMode, SSR-safe) · window laper-theme-accent-change event
  * [OUTPUT]: DitherColor · DitherSeed · PALETTE · isDitherColor · seedOfColor · clearPaletteCache · getPaletteVersion · subscribePaletteChange · rgb
- * [POS]: packages/laper-design/src/charts/dither-kit/palette.ts — single color boundary for canvas renderers with automatic dark-mode invalidation
+ * [POS]: packages/laper-design/src/charts/dither-kit/palette.ts — single color boundary for canvas renderers with automatic dark-mode & theme-accent invalidation
  * [PROTOCOL]: Update this header on change.
  */
 
 import { subscribeDarkMode } from '../../utils/darkMode';
+import { THEME_ACCENT_CHANGE_EVENT } from '../../tokens/themeAccent';
 
 export const COLOR_NAMES = [
   'green',
@@ -39,6 +40,7 @@ const seedCache = new Map<DitherColor, DitherSeed>();
 const paletteListeners = new Set<() => void>();
 let paletteVersion = 0;
 let darkModeSubscribed = false;
+let themeAccentSubscribed = false;
 
 const notifyPaletteChange = (): void => {
   paletteVersion += 1;
@@ -51,13 +53,24 @@ const notifyPaletteChange = (): void => {
   }
 };
 
-const ensureDarkModeSubscription = (): void => {
-  if (darkModeSubscribed || typeof document === 'undefined') return;
-  darkModeSubscribed = true;
-  subscribeDarkMode(() => {
-    seedCache.clear();
-    notifyPaletteChange();
-  });
+const handleThemeInvalidation = (): void => {
+  seedCache.clear();
+  notifyPaletteChange();
+};
+
+const ensureThemeSubscriptions = (): void => {
+  if (!darkModeSubscribed && typeof document !== 'undefined') {
+    darkModeSubscribed = true;
+    subscribeDarkMode(handleThemeInvalidation);
+  }
+  if (
+    !themeAccentSubscribed &&
+    typeof window !== 'undefined' &&
+    typeof window.addEventListener === 'function'
+  ) {
+    themeAccentSubscribed = true;
+    window.addEventListener(THEME_ACCENT_CHANGE_EVENT, handleThemeInvalidation);
+  }
 };
 
 const parseChannels = (value: string, fallback: RgbChannels): RgbChannels => {
@@ -79,7 +92,7 @@ export const clearPaletteCache = (): void => {
 export const getPaletteVersion = (): number => paletteVersion;
 
 export const subscribePaletteChange = (listener: () => void): (() => void) => {
-  ensureDarkModeSubscription();
+  ensureThemeSubscriptions();
   paletteListeners.add(listener);
   return () => {
     paletteListeners.delete(listener);
@@ -89,7 +102,7 @@ export const subscribePaletteChange = (listener: () => void): (() => void) => {
 export function seedOfColor(input?: string): DitherSeed {
   const color: DitherColor = isDitherColor(input) ? input : 'grey';
   if (typeof document === 'undefined') return FALLBACK_SEED;
-  ensureDarkModeSubscription();
+  ensureThemeSubscriptions();
   const cached = seedCache.get(color);
   if (cached) return cached;
 

@@ -24,7 +24,11 @@
   --popover: #fefdfc;
   --popover-foreground: #0a0a09;
   --primary: #1a4a35;            /* Racing Green (9.96:1 contrast on #fefdfc) */
+  --primary-hover: #123626;
   --primary-foreground: #fefdfc;
+  --primary-rgb: 26 74 53;
+  --accent-soft: rgba(26, 74, 53, 0.1);
+  --accent-border: rgba(26, 74, 53, 0.28);
   --toggle-on: var(--primary);
   --secondary: #181716;
   --secondary-foreground: #fbfaf9;
@@ -225,7 +229,11 @@
   --popover: #272625;
   --popover-foreground: #fbfaf9;
   --primary: #34b374;            /* Dark Racing Green (7.40:1 contrast on #181716) */
+  --primary-hover: #42c685;
   --primary-foreground: #0a0a09;
+  --primary-rgb: 52 179 116;
+  --accent-soft: rgba(52, 179, 116, 0.16);
+  --accent-border: rgba(52, 179, 116, 0.36);
   --secondary: #41403f;
   --secondary-foreground: #fbfaf9;
   --muted: #272625;
@@ -361,7 +369,10 @@ html[data-ui-font="mono"] {
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
   --color-toggle-on: var(--toggle-on);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);

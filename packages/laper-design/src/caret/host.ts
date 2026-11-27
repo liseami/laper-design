@@ -1,5 +1,5 @@
 /**
- * [INPUT]: CARET from ../motion · isWebKit from ../utils/platform · ./physics · ./measure
+ * [INPUT]: CARET from ../motion · THEME_ACCENT_CHANGE_EVENT from ../tokens/themeAccent · isWebKit from ../utils/platform · ./physics · ./measure
  * [OUTPUT]: installCaret, CARET_ATTR, NATIVE_CARET
  * [POS]: packages/laper-design/src/caret/host.ts — single global caret host tracking document.activeElement.
  *        Opt out per field or subtree with `data-caret="native"`. Automatically yields to CoreAnimation on WebKit.
@@ -7,6 +7,7 @@
  */
 
 import { CARET } from '../motion';
+import { THEME_ACCENT_CHANGE_EVENT } from '../tokens/themeAccent';
 import { isWebKit } from '../utils/platform';
 import { CaretMotion, type CaretCorners, type CaretRect } from './physics';
 import { TextMirror, measureCollapsed, snapToDevice, type TextControl } from './measure';
@@ -156,6 +157,15 @@ class Session {
 
   intend = () => {
     this.intentAt = performance.now();
+  };
+
+  refreshColor = () => {
+    this.field.style.caretColor = this.restore;
+    const nextColor = caretColorOf(this.field);
+    this.field.style.caretColor = 'transparent';
+    if (nextColor) {
+      this.bar.style.background = nextColor;
+    }
   };
 
   private edited = () => {
@@ -364,6 +374,9 @@ const onReducedChange = () => {
   release();
   claim(document.activeElement);
 };
+const onThemeAccentChange = () => {
+  session?.refreshColor();
+};
 
 const INTENT_EVENTS = [
   'keydown',
@@ -401,6 +414,7 @@ export function installCaret(): () => void {
   window.addEventListener('resize', wake, { passive: true });
   window.addEventListener('focus', wake);
   window.addEventListener('blur', wake);
+  window.addEventListener(THEME_ACCENT_CHANGE_EVENT, onThemeAccentChange);
   reduced.addEventListener('change', onReducedChange);
   claim(document.activeElement);
 
@@ -413,6 +427,7 @@ export function installCaret(): () => void {
     window.removeEventListener('resize', wake);
     window.removeEventListener('focus', wake);
     window.removeEventListener('blur', wake);
+    window.removeEventListener(THEME_ACCENT_CHANGE_EVENT, onThemeAccentChange);
     reduced?.removeEventListener('change', onReducedChange);
     reduced = null;
     release();

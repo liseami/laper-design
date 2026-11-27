@@ -46,8 +46,8 @@ const SURFACE_TIERS = [
 ] as const;
 
 const SEMANTIC_ACCENTS = [
-  { token: '--primary', cls: 'bg-primary text-primary-foreground', name: 'Racing Green', note: 'Primary action & active ring' },
-  { token: '--tech-green', cls: 'bg-tech-green text-white', name: 'Tech Green', note: 'AI streaming & live presence' },
+  { token: '--primary', cls: 'bg-primary text-primary-foreground', name: 'Primary Accent', note: 'Primary action & active ring' },
+  { token: '--tech-green', cls: 'bg-tech-green text-primary-foreground', name: 'Tech Accent', note: 'AI streaming & live presence' },
   { token: '--destructive', cls: 'bg-destructive text-destructive-foreground', name: 'Destructive', note: 'Irreversible delete & errors' },
   { token: '--warning', cls: 'bg-warning text-black', name: 'Warning', note: 'Draft state & offline caution' },
   { token: '--info', cls: 'bg-info text-white', name: 'Info', note: 'Neutral system annotations' },

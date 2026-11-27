@@ -9,13 +9,13 @@ import { memo, type CSSProperties } from 'react';
 import { cn } from '../utils';
 import './GeneratingOverlay.css';
 
-/** Default muted sage-green tint when no valid hex color is provided */
+/** Default muted sage-green fallback hex preserved for explicit color comparisons */
 export const GENERATING_FALLBACK_COLOR = '#526c4b';
 
 function resolveColor(color?: string): string {
-  if (typeof color !== 'string') return GENERATING_FALLBACK_COLOR;
+  if (typeof color !== 'string') return 'var(--primary)';
   const v = color.trim();
-  return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v) ? v : GENERATING_FALLBACK_COLOR;
+  return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v) ? v : 'var(--primary)';
 }
 
 export interface GeneratingOverlayProps {

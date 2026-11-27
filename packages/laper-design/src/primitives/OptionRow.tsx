@@ -100,7 +100,7 @@ const OptionRow = ({
           : 'border-muted-foreground/50 bg-background',
       )}
     >
-      {selected && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+      {selected && <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground" />}
     </span>
   </button>
 );

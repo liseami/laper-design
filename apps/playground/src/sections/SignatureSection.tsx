@@ -80,12 +80,12 @@ interface SceneRecord {
 }
 
 const INITIAL_SCENES: SceneRecord[] = [
-  { id: '1', code: 'SC-01', title: 'EXT. HARBOR PIER — DAWN', cast: 'Elena Vance', castColor: '#1a4a35', status: 'locked', duration: '02:15' },
+  { id: '1', code: 'SC-01', title: 'EXT. HARBOR PIER — DAWN', cast: 'Elena Vance', castColor: 'var(--primary)', status: 'locked', duration: '02:15' },
   { id: '2', code: 'SC-02', title: 'INT. CLOCKMAKER SHOP — DAY', cast: 'Marcus Chen', castColor: '#1565C0', status: 'locked', duration: '03:40' },
-  { id: '3', code: 'SC-03', title: 'INT. RAINY DINER — NIGHT', cast: 'Elena Vance', castColor: '#1a4a35', status: 'review', duration: '02:50' },
+  { id: '3', code: 'SC-03', title: 'INT. RAINY DINER — NIGHT', cast: 'Elena Vance', castColor: 'var(--primary)', status: 'review', duration: '02:50' },
   { id: '4', code: 'SC-04', title: 'EXT. OBSERVATORY ROOF — NIGHT', cast: 'Sora Sato', castColor: '#E65100', status: 'draft', duration: '04:10' },
   { id: '5', code: 'SC-05', title: 'INT. ARCHIVE VAULT — NIGHT', cast: 'Marcus Chen', castColor: '#1565C0', status: 'review', duration: '03:05' },
-  { id: '6', code: 'SC-06', title: 'EXT. FERRY TERMINAL — DAWN', cast: 'Elena Vance', castColor: '#1a4a35', status: 'locked', duration: '01:45' },
+  { id: '6', code: 'SC-06', title: 'EXT. FERRY TERMINAL — DAWN', cast: 'Elena Vance', castColor: 'var(--primary)', status: 'locked', duration: '01:45' },
 ];
 
 const KEYCAP_PRESETS = ['⌘K', '⇧⏎', 'ESC', 'SPACE', 'PRO STUDIO', 'LOCKED CUT'] as const;
@@ -113,7 +113,7 @@ const CARD_EARS_CONTENT: Record<string, { role: string; summary: string; tags: s
 
 const CORD_SWATCHES = [
   { id: 'linen', label: 'Classic Linen', stroke: '#c7c7cd' },
-  { id: 'green', label: 'Racing Green', stroke: '#1a4a35' },
+  { id: 'green', label: 'Theme Primary', stroke: 'var(--primary)' },
   { id: 'crimson', label: 'Crimson Clue', stroke: '#b91c1c' },
 ] as const;
 
@@ -223,7 +223,7 @@ export function SignatureSection() {
   const [ropeDraped, setRopeDraped] = useState(true);
   const [cordColorId, setCordColorId] = useState<'linen' | 'green' | 'crimson'>('green');
   const [electricActive, setElectricActive] = useState(true);
-  const [electricColor, setElectricColor] = useState('#1a4a35');
+  const [electricColor, setElectricColor] = useState('var(--primary)');
 
   // Measured responsive coordinates for WoolRope
   const boardRef = useRef<HTMLDivElement | null>(null);
@@ -641,7 +641,7 @@ export function SignatureSection() {
                   code,
                   title: `INT. PROJECTION BOOTH — NIGHT (${nextNum})`,
                   cast: 'Elena Vance',
-                  castColor: '#1a4a35',
+                  castColor: 'var(--primary)',
                   status: 'draft',
                   duration: '01:30',
                 };
@@ -1027,14 +1027,19 @@ export function SignatureSection() {
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-foreground">ElectricBorder</span>
                 <div className="flex items-center gap-1.5">
-                  {['#1a4a35', '#1565C0', '#E65100'].map((hex) => (
+                  {[
+                    { label: 'Theme Primary', value: 'var(--primary)' },
+                    { label: 'Cobalt', value: '#1565C0' },
+                    { label: 'Burnt Orange', value: '#E65100' },
+                  ].map((item) => (
                     <button
-                      key={hex}
+                      key={item.value}
                       type="button"
-                      onClick={() => setElectricColor(hex)}
-                      aria-label={`Set ElectricBorder color ${hex}`}
+                      onClick={() => setElectricColor(item.value)}
+                      title={item.label}
+                      aria-label={`Set ElectricBorder color ${item.label}`}
                       className="size-3.5 rounded-full ring-1 ring-black/20"
-                      style={{ backgroundColor: hex }}
+                      style={{ backgroundColor: item.value }}
                     />
                   ))}
                   <Toggle
@@ -1210,7 +1215,7 @@ export function SignatureSection() {
                   ? {
                       key: 'status',
                       groups: [
-                        { id: 'locked', name: 'Locked Cut', color: '#1a4a35' },
+                        { id: 'locked', name: 'Locked Cut', color: 'var(--primary)' },
                         { id: 'review', name: 'In Director Review', color: '#E65100' },
                         { id: 'draft', name: 'Working Draft', color: '#1565C0' },
                       ],
