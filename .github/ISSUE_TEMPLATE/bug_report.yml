@@ -1,0 +1,74 @@
+name: Bug Report
+description: Report a visual defect, behavioral regression, accessibility issue, or TypeScript error in laper-design.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug in **Laper Design**! Please fill out the fields below so we can reproduce and fix the issue quickly.
+
+  - type: dropdown
+    id: subpath
+    attributes:
+      label: Affected Subpath / Area
+      description: Which entry point or package area is affected?
+      options:
+        - laper-design/styles (CSS tokens, dark mode, squircles, shimmer)
+        - laper-design/tokens (37-color spectrum & helpers)
+        - laper-design/motion (DUR, EASE, SPRING, VARIANTS, stagger)
+        - laper-design/caret (GlobalCaretLayer, input/textarea/contenteditable)
+        - laper-design/primitives (Radix primitives, Button, OptionRow, NavRail, etc.)
+        - laper-design/signature (Receipt, Ticket, Keycap, WoolRope, RecordsTable, etc.)
+        - laper-design/ai (ThinkingTrace, ToolTrace, GlideMenu, StreamText, CodeBlock, etc.)
+        - laper-design/effects (BlurText, GeneratingOverlay, Aurora, Waves, etc.)
+        - laper-design/charts (Cartesian / Polar dither charts)
+        - Playground / Documentation
+        - Build / TypeScript / Packaging
+    validations:
+      required: true
+
+  - type: input
+    id: component
+    attributes:
+      label: Component or Utility Name
+      placeholder: e.g., ReceiptPaper, GlobalCaretLayer, ThinkingTrace
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: Describe what went wrong and what you expected instead.
+      placeholder: Expected ... but actually observed ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal Reproduction
+      description: Provide a code snippet, CodeSandbox/StackBlitz link, or steps in `apps/playground`.
+      render: tsx
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Library version, React version, Tailwind CSS version, browser, and OS.
+      placeholder: "laper-design 0.1.0 | React 19.x | Tailwind 4.x | Safari 18 / Chrome 134 | macOS 15"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: conditions
+    attributes:
+      label: Relevant Conditions
+      options:
+        - label: Reproduces in Dark Mode (`.dark`)
+        - label: Reproduces in Safari / WebKit (without native `corner-shape: squircle`)
+        - label: Reproduces with `prefers-reduced-motion: reduce`
+        - label: Involves keyboard navigation or screen reader accessibility

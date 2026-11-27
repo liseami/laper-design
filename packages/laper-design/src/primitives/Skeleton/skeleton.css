@@ -1,0 +1,33 @@
+/*
+ * Co-located Skeleton shimmer styles.
+ * Reuses global laper-shimmer-sweep keyframes from animations.css.
+ * Negative delay ensures each skeleton bar mounts mid-sweep with no idle flash.
+ */
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--foreground) 8%, transparent) 50%,
+    transparent 100%
+  );
+  animation: laper-shimmer-sweep var(--skeleton-duration, 1.5s)
+    var(--skeleton-delay, 0s) infinite ease-in-out both;
+}
+
+.dark .skeleton-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--foreground) 5%, transparent) 50%,
+    transparent 100%
+  );
+}

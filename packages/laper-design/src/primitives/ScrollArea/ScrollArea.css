@@ -1,0 +1,32 @@
+/*
+ * Co-located ScrollArea (OverlayScrollbars) theme overrides.
+ * Softens the built-in dark/light scrollbar thumb to blend with muted foreground tokens.
+ */
+
+.os-theme-dark,
+.os-theme-light {
+  --os-handle-bg: rgba(127, 127, 127, 0.11);
+  --os-handle-bg-hover: rgba(127, 127, 127, 0.19);
+  --os-handle-bg-active: rgba(127, 127, 127, 0.25);
+}
+
+@supports (color: color-mix(in oklch, red 50%, transparent)) {
+  .os-theme-dark,
+  .os-theme-light {
+    --os-handle-bg: color-mix(
+      in oklch,
+      var(--muted-foreground) 11%,
+      transparent
+    );
+    --os-handle-bg-hover: color-mix(
+      in oklch,
+      var(--muted-foreground) 20%,
+      transparent
+    );
+    --os-handle-bg-active: color-mix(
+      in oklch,
+      var(--muted-foreground) 28%,
+      transparent
+    );
+  }
+}

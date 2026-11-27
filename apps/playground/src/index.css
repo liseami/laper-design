@@ -1,0 +1,3 @@
+@import "tailwindcss";
+@import "laper-design/styles";
+@source "../../../packages/laper-design/src";

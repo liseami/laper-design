@@ -1,0 +1,283 @@
+/**
+ * [INPUT]: Design tokens from ./tokens.css and animations from ./animations.css
+ * [OUTPUT]: Base typography defaults, squircle geometry with non-squircle fallbacks,
+ *           thin translucent scrollbars, selection highlight, utility helpers,
+ *           and WebKit rendering convergence rules.
+ * [POS]: packages/laper-design/src/styles/base.css — foundational CSS rules for Laper Design.
+ * [PROTOCOL]: Update this header on change.
+ */
+
+body {
+  font-family: var(--font-sans);
+  letter-spacing: var(--tracking-normal);
+}
+
+/* Responsive root font size */
+@media (max-width: 639px) {
+  :root { font-size: 15px; }
+}
+
+@media (min-width: 640px) {
+  :root { font-size: 16px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Continuous-Curvature Squircle Corners (with graceful Safari/Firefox fallback)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+[class*="rounded"] {
+  corner-shape: squircle;
+}
+
+.rounded-sm,
+.rounded-md,
+.rounded-lg,
+.rounded-xl,
+.rounded-2xl,
+.rounded-3xl {
+  corner-shape: squircle;
+}
+
+.rounded-full {
+  corner-shape: round;
+}
+
+@supports not (corner-shape: squircle) {
+  .rounded-sm { border-radius: 0.0625rem; }
+  .rounded,
+  .rounded-md { border-radius: 0.1875rem; }
+  .rounded-lg { border-radius: 0.25rem; }
+  .rounded-xl { border-radius: 0.375rem; }
+  .rounded-2xl { border-radius: 0.5rem; }
+  .rounded-3xl { border-radius: 0.625rem; }
+  .rounded-window { border-radius: 10px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Utility Classes
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@layer utilities {
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animate-shake { animation: var(--animate-shake); }
+  .animate-spin-slow { animation: spin-slow 3s linear infinite; }
+
+  .bg-success { background-color: var(--success); }
+  .bg-error { background-color: var(--error); }
+  .bg-warning { background-color: var(--warning); }
+  .bg-info { background-color: var(--info); }
+
+  .text-success { color: var(--success); }
+  .text-error { color: var(--error); }
+  .text-warning { color: var(--warning); }
+  .text-info { color: var(--info); }
+
+  .border-success { border-color: var(--success); }
+  .border-error { border-color: var(--error); }
+  .border-warning { border-color: var(--warning); }
+  .border-info { border-color: var(--info); }
+
+  .font-number {
+    font-family: var(--font-number);
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .text-price {
+    font-size: var(--text-price);
+    font-family: var(--font-number);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--foreground);
+  }
+
+  .shadow-inset { box-shadow: var(--shadow-inset); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-dropdown { box-shadow: var(--shadow-dropdown); }
+  .shadow-glass { box-shadow: var(--shadow-glass); }
+
+  .panel-shadow {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.03),
+      0 4px 8px rgba(0, 0, 0, 0.04),
+      0 8px 16px rgba(0, 0, 0, 0.04),
+      0 16px 32px rgba(0, 0, 0, 0.05),
+      0 32px 64px rgba(0, 0, 0, 0.03);
+    border-radius: 16px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Focus, Scrollbar & Selection Hygiene
+ * ═══════════════════════════════════════════════════════════════════════════ */
+[data-panel="sidebar"] :focus,
+[data-panel="sidebar"] :focus-visible {
+  outline: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 2.5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(127, 127, 127, 0.11);
+  border-radius: 2.5px;
+  transition: background 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(127, 127, 127, 0.25);
+}
+
+@supports (color: color-mix(in oklch, red 50%, transparent)) {
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklch, var(--muted-foreground) 11%, transparent);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklch, var(--muted-foreground) 28%, transparent);
+  }
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background-color: color-mix(in oklch, var(--primary) 16%, transparent);
+  color: var(--foreground);
+}
+
+html.dark ::selection {
+  background-color: color-mix(in oklch, var(--primary) 24%, transparent);
+}
+
+input:focus,
+textarea:focus,
+input:focus-visible,
+textarea:focus-visible {
+  outline: none !important;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * WebKit Rendering Convergence (opt-in via html[data-engine="webkit"])
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@keyframes laper-webkit-shimmer-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.48; }
+}
+
+@keyframes laper-webkit-band-pulse {
+  0%, 100% { opacity: 0.16; }
+  50% { opacity: 0.72; }
+}
+
+html[data-engine="webkit"] {
+  --receipt-drop-shadow: drop-shadow(0 2px 6px color-mix(in srgb, var(--foreground) 9%, transparent));
+}
+
+html[data-engine="webkit"].dark {
+  --receipt-drop-shadow: drop-shadow(0 3px 8px color-mix(in srgb, var(--window) 42%, transparent));
+}
+
+html[data-engine="webkit"] [data-scroll-edge-fade] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  contain: layout style;
+}
+
+html[data-engine="webkit"] .laper-receipt {
+  transition: transform 180ms var(--ease-standard), opacity 180ms var(--ease-standard);
+}
+
+html[data-engine="webkit"] .stream-text-tail { filter: none; }
+html[data-engine="webkit"] .thinking-trace-edge {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-engine="webkit"] .laper-selection-capsule__bloom,
+html[data-engine="webkit"] .laper-selection-capsule__ring,
+html[data-engine="webkit"] .gen-overlay__flash {
+  display: none;
+}
+
+html[data-engine="webkit"] .laper-honeycomb-cell { will-change: auto; }
+
+html[data-engine="webkit"] .skeleton-shimmer {
+  overflow: visible;
+  animation: laper-webkit-shimmer-pulse 1.8s ease-in-out infinite;
+}
+html[data-engine="webkit"] .skeleton-shimmer::after {
+  display: none;
+  animation: none;
+}
+
+html[data-engine="webkit"] .shimmer-text {
+  color: var(--shimmer-base-color, var(--muted-foreground));
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  animation: laper-webkit-shimmer-pulse 1.8s ease-in-out infinite;
+}
+
+html[data-engine="webkit"] .laper-shimmer-band,
+html[data-engine="webkit"] .laper-avatar-sweep {
+  background: color-mix(in srgb, var(--shimmer-tint, var(--foreground)) 8%, transparent);
+  transform: none;
+  animation: laper-webkit-band-pulse 1.8s ease-in-out infinite;
+}
+
+html[data-engine="webkit"] .ear-text-shimmer {
+  color: var(--tech-green);
+  -webkit-text-fill-color: currentColor;
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  animation: laper-webkit-shimmer-pulse 0.75s ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-engine="webkit"] .skeleton-shimmer,
+  html[data-engine="webkit"] .shimmer-text,
+  html[data-engine="webkit"] .laper-shimmer-band,
+  html[data-engine="webkit"] .laper-avatar-sweep,
+  html[data-engine="webkit"] .ear-text-shimmer {
+    animation: none;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}

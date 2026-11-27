@@ -1,0 +1,133 @@
+/**
+ * [INPUT]: Host currentColor and PixelLoader data-variant / data-size attributes
+ * [OUTPUT]: Pure CSS animations for .pixel-loader (drive, dots, orbit, equalizer) with reduced-motion fallback
+ * [POS]: packages/laper-design/src/ai/PixelLoader/PixelLoader.css
+ * [PROTOCOL]: Update this header on change.
+ */
+
+.pixel-loader {
+  --pixel-loader-cell: 4px;
+  --pixel-loader-gap: 1.5px;
+  --pixel-loader-bar: 2.5px;
+  --pixel-loader-height: 14px;
+  --pixel-loader-step: 90ms;
+  --pixel-loader-cycle: 650ms;
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(3, var(--pixel-loader-cell));
+  gap: var(--pixel-loader-gap);
+}
+
+.pixel-loader[data-size='sm'] {
+  --pixel-loader-cell: 3px;
+  --pixel-loader-gap: 1px;
+  --pixel-loader-bar: 2px;
+  --pixel-loader-height: 10px;
+}
+
+.pixel-loader[data-size='lg'] {
+  --pixel-loader-cell: 5px;
+  --pixel-loader-gap: 2px;
+  --pixel-loader-bar: 3px;
+  --pixel-loader-height: 18px;
+}
+
+.pixel-loader-cell {
+  --pixel-loader-index: 0;
+  width: var(--pixel-loader-cell);
+  height: var(--pixel-loader-cell);
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.15;
+  animation: pixel-loader-on var(--pixel-loader-cycle) ease-in-out
+    calc(var(--pixel-loader-step) * var(--pixel-loader-index)) infinite;
+}
+
+.pixel-loader[data-variant='dots'] .pixel-loader-cell {
+  border-radius: 50%;
+}
+
+/* Chevron wavefront: index = col + |row - 1| */
+.pixel-loader-cell:nth-child(1) { --pixel-loader-index: 1; }
+.pixel-loader-cell:nth-child(2) { --pixel-loader-index: 2; }
+.pixel-loader-cell:nth-child(3) { --pixel-loader-index: 3; }
+.pixel-loader-cell:nth-child(4) { --pixel-loader-index: 0; }
+.pixel-loader-cell:nth-child(5) { --pixel-loader-index: 1; }
+.pixel-loader-cell:nth-child(6) { --pixel-loader-index: 2; }
+.pixel-loader-cell:nth-child(7) { --pixel-loader-index: 1; }
+.pixel-loader-cell:nth-child(8) { --pixel-loader-index: 2; }
+.pixel-loader-cell:nth-child(9) { --pixel-loader-index: 3; }
+
+/* Clockwise perimeter comet with dim center cell */
+.pixel-loader[data-variant='orbit'] {
+  --pixel-loader-step: 110ms;
+  --pixel-loader-cycle: 950ms;
+}
+.pixel-loader[data-variant='orbit'] .pixel-loader-cell:nth-child(1) { --pixel-loader-index: 0; }
+.pixel-loader[data-variant='orbit'] .pixel-loader-cell:nth-child(2) { --pixel-loader-index: 1; }
+.pixel-loader[data-variant='orbit'] .pixel-loader-cell:nth-child(3) { --pixel-loader-index: 2; }
+.pixel-loader[data-variant='orbit'] .pixel-loader-cell:nth-child(6) { --pixel-loader-index: 3; }
+.pixel-loader[data-variant='orbit'] .pixel-loader-cell:nth-child(9) { --pixel-loader-index: 4; }
+.pixel-loader[data-variant='orbit'] .pixel-loader-cell:nth-child(8) { --pixel-loader-index: 5; }
+.pixel-loader[data-variant='orbit'] .pixel-loader-cell:nth-child(7) { --pixel-loader-index: 6; }
+.pixel-loader[data-variant='orbit'] .pixel-loader-cell:nth-child(4) { --pixel-loader-index: 7; }
+.pixel-loader[data-variant='orbit'] .pixel-loader-cell:nth-child(5) {
+  opacity: 0.07;
+  animation: none;
+}
+
+@keyframes pixel-loader-on {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  18%,
+  42% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 0.15;
+  }
+}
+
+.pixel-loader[data-variant='equalizer'] {
+  --pixel-loader-step: 150ms;
+  --pixel-loader-cycle: 900ms;
+  display: flex;
+  align-items: center;
+  height: var(--pixel-loader-height);
+  gap: var(--pixel-loader-bar);
+}
+
+.pixel-loader-bar {
+  --pixel-loader-index: 0;
+  width: var(--pixel-loader-bar);
+  height: 100%;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pixel-loader-eq var(--pixel-loader-cycle) ease-in-out
+    calc(var(--pixel-loader-step) * var(--pixel-loader-index)) infinite;
+}
+
+.pixel-loader-bar:nth-child(2) { --pixel-loader-index: 1; }
+.pixel-loader-bar:nth-child(3) { --pixel-loader-index: 2; }
+
+@keyframes pixel-loader-eq {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-loader-cell,
+  .pixel-loader-bar {
+    animation: none;
+  }
+  .pixel-loader-bar {
+    transform: scaleY(0.35);
+  }
+}

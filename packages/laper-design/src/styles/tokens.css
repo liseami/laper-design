@@ -1,0 +1,450 @@
+/**
+ * [INPUT]: Tailwind CSS v4 @theme / @theme inline directives
+ * [OUTPUT]: Light (:root) and dark (.dark) semantic surface ladder, Racing Green accent,
+ *           compressed typography scale, squircle geometry, shell/rail/ticket metrics,
+ *           tactile optics (receipt, ticket, avatar, shimmer, glow, dither-kit), and motion easings.
+ * [POS]: packages/laper-design/src/styles/tokens.css — single source of truth for CSS design tokens.
+ * [PROTOCOL]: Update this header on change.
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Semantic Surface & Color Tokens — Light Mode
+ * Warm paper neutral ladder:
+ *   --window (#f1f0ee) -> --ticket-face (#faf9f8) -> --panel / --background (#fefdfc)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Core semantics */
+  --background: #fefdfc;
+  --panel: #fefdfc;
+  --foreground: #0a0a09;
+  --card: #fefdfc;
+  --card-foreground: #0a0a09;
+  --popover: #fefdfc;
+  --popover-foreground: #0a0a09;
+  --primary: #1a4a35;            /* Racing Green (9.96:1 contrast on #fefdfc) */
+  --primary-foreground: #fefdfc;
+  --toggle-on: var(--primary);
+  --secondary: #181716;
+  --secondary-foreground: #fbfaf9;
+  --muted: #f6f5f4;
+  --muted-foreground: #72716f;
+  --accent: #f6f5f4;
+  --accent-foreground: #181716;
+  --destructive: #e7000b;
+  --destructive-foreground: #fefdfc;
+  --border: #e6e5e3;
+  --input: #fefdfc;
+  --ring: #1a4a35;
+  --highlight: oklch(0.852 0.199 91.936);
+
+  /* Chart ramp */
+  --chart-1: #1a4a35;
+  --chart-2: #535251;
+  --chart-3: #747371;
+  --chart-4: #a2a19f;
+  --chart-5: #d5d4d2;
+
+  /* Sidebar tokens */
+  --sidebar: #f1f0ee;
+  --sidebar-foreground: #0a0a09;
+  --sidebar-primary: #1a4a35;
+  --sidebar-primary-foreground: #fefdfc;
+  --sidebar-accent: #e7e6e4;
+  --sidebar-accent-foreground: #181716;
+  --sidebar-border: #d5d4d2;
+  --sidebar-ring: #1a4a35;
+
+  /* Shell & tactile paper ladder */
+  --window: #f1f0ee;
+  --ticket-face: #faf9f8;
+  --sidebar-selected: #e7e6e4;
+  --hover: #f1f0ee;
+  --hairline: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --hairline-strong: color-mix(in srgb, var(--foreground) 14%, transparent);
+  --rail-glyph: #858482;
+
+  /* Ticket & receipt optics */
+  --ticket-pasture: #1a4a35;
+  --ticket-pasture-stripe: rgba(255, 255, 255, 0.14);
+  --ticket-pasture-ink: #fefdfc;
+  --ticket-etch-relief: rgba(255, 255, 255, 0.85);
+  --ticket-etch-ink: color-mix(in srgb, var(--muted-foreground) 90%, transparent);
+  --ticket-etch-groove: rgba(0, 0, 0, 0.14);
+  --ticket-etch-lip: rgba(255, 255, 255, 0.92);
+  --receipt-drop-shadow: drop-shadow(0 1px 2px rgb(0 0 0 / 0.06)) drop-shadow(0 6px 14px rgb(0 0 0 / 0.08));
+  --shadow-raised: 0 1px 6px 0 color-mix(in oklab, var(--foreground) 8%, transparent),
+    0 1px 4px 0 color-mix(in oklab, var(--foreground) 4%, transparent),
+    inset 0 -1px 0 0 color-mix(in oklab, var(--foreground) 4%, transparent);
+
+  /* Tactile porthole avatar optics */
+  --avatar-hairline: rgba(0, 0, 0, 0.1);
+  --avatar-bevel-top: rgba(255, 255, 255, 0.22);
+  --avatar-bevel-bottom: rgba(0, 0, 0, 0.06);
+  --avatar-porthole-lit: rgba(255, 255, 255, 0.9);
+  --avatar-porthole-shade: rgba(0, 0, 0, 0.1);
+  --avatar-porthole-ring: rgba(0, 0, 0, 0.12);
+  --avatar-porthole-shadow: rgba(0, 0, 0, 0.18);
+
+  /* Status & tech indicators */
+  --success: #1a4a35;
+  --error: #e7000b;
+  --warning: #f59e0b;
+  --info: #3b82f6;
+  --tech-green: #2f855a;
+  --tech-green-dark: #1a4a35;
+
+  /* Dither-kit Canvas RGB channel tokens */
+  --laper-dither-green-fill: 47 133 90;
+  --laper-dither-green-line: 104 176 138;
+  --laper-dither-green-star: 175 216 194;
+  --laper-dither-blue-fill: 53 143 243;
+  --laper-dither-blue-line: 150 200 255;
+  --laper-dither-blue-star: 205 228 255;
+  --laper-dither-purple-fill: 150 110 255;
+  --laper-dither-purple-line: 200 175 255;
+  --laper-dither-purple-star: 225 210 255;
+  --laper-dither-pink-fill: 240 90 190;
+  --laper-dither-pink-line: 255 170 220;
+  --laper-dither-pink-star: 255 205 235;
+  --laper-dither-orange-fill: 255 150 50;
+  --laper-dither-orange-line: 255 195 130;
+  --laper-dither-orange-star: 255 220 175;
+  --laper-dither-red-fill: 240 70 70;
+  --laper-dither-red-line: 255 150 140;
+  --laper-dither-red-star: 255 195 185;
+  --laper-dither-grey-fill: 92 92 100;
+  --laper-dither-grey-line: 140 140 150;
+  --laper-dither-grey-star: 165 165 175;
+
+  /* Shimmer & tooltip optics */
+  --shimmer-bg: #f1f0ee;
+  --shimmer-highlight: #fefdfc;
+  --laper-etch-highlight: rgba(255, 255, 255, 0.52);
+  --tooltip-arrow-edge: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --tooltip-arrow-stroke: transparent;
+
+  /* Unified shimmer sweep parameters */
+  --shimmer-peak: 9%;
+  --shimmer-edge-in: 12%;
+  --shimmer-edge-out: 88%;
+  --shimmer-duration: 2.6s;
+  --shimmer-tint: var(--foreground);
+
+  /* Base metrics */
+  --radius: 0.5rem;
+  --tracking-normal: normal;
+  --spacing: 0.25rem;
+
+  /* Elevation shadows */
+  --shadow-2xs: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.03);
+  --shadow-xs: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.03);
+  --shadow-sm: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.05), 0 1px 2px -1px hsl(0 0% 0% / 0.05);
+  --shadow: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.05), 0 1px 2px -1px hsl(0 0% 0% / 0.05);
+  --shadow-md: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.05), 0 2px 4px -1px hsl(0 0% 0% / 0.05);
+  --shadow-lg: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.05), 0 4px 6px -1px hsl(0 0% 0% / 0.05);
+  --shadow-xl: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.05), 0 8px 10px -1px hsl(0 0% 0% / 0.05);
+  --shadow-2xl: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.13);
+  --shadow-inset: inset 0 0 1.5px 0.5px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.06), 0 0 1px 0 rgba(0, 0, 0, 0.03);
+  --shadow-dropdown: 0 4px 16px 0 rgba(16, 22, 26, 0.12), 0 2px 6px 0 rgba(16, 22, 26, 0.08);
+  --shadow-glass: var(--shadow-sm);
+
+  /* Primary edge glow */
+  --glow-primary: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent),
+    0 0 12px color-mix(in srgb, var(--primary) 15%, transparent);
+  --glow-primary-soft: 0 0 0 3px color-mix(in srgb, var(--primary) 10%, transparent),
+    0 0 12px color-mix(in srgb, var(--primary) 8%, transparent);
+
+  /* Shell, NavRail & Ticket geometry */
+  --shell-gap: 6px;
+  --rail-width: 48px;
+  --rail-pad: 6px;
+  --rail-key: 36px;
+  --rail-key-radius: 14px;
+  --rail-key-press: 0.94;
+  --rail-icon: 20px;
+  --rail-item-gap: 6px;
+  --rail-avatar: 32px;
+  --rail-tip-offset: 12px;
+  --rail-spring: linear(
+    0, 0.0662, 0.2245, 0.4231, 0.6234, 0.7999, 0.9393, 1.0372, 1.0963, 1.1227,
+    1.1247, 1.1106, 1.0878, 1.0621, 1.0378, 1.0173, 1.0019, 0.9916, 0.986, 0.9841,
+    0.9848, 0.9871, 0.9902, 0.9935, 0.9964, 0.9987, 1.0004, 1.0014, 1.0019, 1.002,
+    1.0018, 1.0015, 1
+  );
+  --rail-spring-duration: 628ms;
+
+  --sidebar-width: 264px;
+  --panel-header-height: 40px;
+
+  --ticket-radius: 17.699px;
+  --ticket-band: 31px;
+  --ticket-band-top: 4px;
+  --ticket-band-radius: 8.85px;
+  --ticket-band-pad: 6px;
+  --ticket-title: 13px;
+  --ticket-stamp: 20px;
+  --ticket-stamp-radius: 7.08px;
+  --ticket-stamp-icon: 14px;
+  --ticket-tool-gap: 6px;
+  --ticket-gap: 1px;
+  --ticket-perf: 8px;
+  --ticket-notch: 5px;
+  --ticket-tear-inset: 4px;
+  --ticket-dash: 2px;
+  --ticket-dash-gap: 3px;
+  --ticket-stripe: 5px;
+  --ticket-pitch: 11px;
+
+  font-size: 16px;
+}
+
+/* Fallback radii when browser does not support CSS corner-shape: squircle */
+@supports not (corner-shape: squircle) {
+  :root {
+    --rail-key-radius: 7.91px;
+    --ticket-radius: 10px;
+    --ticket-band-radius: 5px;
+    --ticket-stamp-radius: 4px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Semantic Surface & Color Tokens — Dark Mode
+ * Warm obsidian ladder:
+ *   --window (#0a0a09) -> --ticket-face (#181716) -> --panel (#1a1918)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+.dark {
+  --background: #181716;
+  --panel: #1a1918;
+  --foreground: #fbfaf9;
+  --card: #272625;
+  --card-foreground: #fbfaf9;
+  --popover: #272625;
+  --popover-foreground: #fbfaf9;
+  --primary: #34b374;            /* Dark Racing Green (7.40:1 contrast on #181716) */
+  --primary-foreground: #0a0a09;
+  --secondary: #41403f;
+  --secondary-foreground: #fbfaf9;
+  --muted: #272625;
+  --muted-foreground: #a2a19f;
+  --accent: #41403f;
+  --accent-foreground: #fbfaf9;
+  --destructive: #ff6467;
+  --destructive-foreground: #fbfaf9;
+  --border: #393837;
+  --input: #272625;
+  --ring: #34b374;
+  --highlight: oklch(0.852 0.199 91.936);
+
+  --chart-1: #34b374;
+  --chart-2: #e6e5e3;
+  --chart-3: #a2a19f;
+  --chart-4: #747371;
+  --chart-5: #535251;
+
+  --sidebar: #181716;
+  --sidebar-foreground: #fbfaf9;
+  --sidebar-primary: #34b374;
+  --sidebar-primary-foreground: #0a0a09;
+  --sidebar-accent: #272625;
+  --sidebar-accent-foreground: #fbfaf9;
+  --sidebar-border: #393837;
+  --sidebar-ring: #34b374;
+
+  --window: #0a0a09;
+  --ticket-face: #181716;
+  --sidebar-selected: #272625;
+  --hover: #272625;
+  --hairline: color-mix(in srgb, var(--foreground) 7%, transparent);
+  --hairline-strong: color-mix(in srgb, var(--foreground) 12%, transparent);
+  --rail-glyph: #8d8c8a;
+
+  --ticket-pasture: #1a4a35;
+  --ticket-pasture-stripe: rgba(255, 255, 255, 0.12);
+  --ticket-pasture-ink: #fbfaf9;
+  --ticket-etch-relief: rgba(0, 0, 0, 0.55);
+  --ticket-etch-ink: color-mix(in srgb, var(--muted-foreground) 82%, transparent);
+  --ticket-etch-groove: rgba(0, 0, 0, 0.7);
+  --ticket-etch-lip: rgba(255, 255, 255, 0.09);
+  --receipt-drop-shadow: drop-shadow(0 2px 4px rgb(0 0 0 / 0.45)) drop-shadow(0 8px 18px rgb(0 0 0 / 0.35));
+  --shadow-raised: 0 1px 4px 0 rgb(0 0 0 / 0.5), inset 0 1px 0 0 rgb(255 255 255 / 0.07);
+
+  --avatar-hairline: rgba(255, 255, 255, 0.12);
+  --avatar-bevel-top: rgba(255, 255, 255, 0.08);
+  --avatar-bevel-bottom: rgba(0, 0, 0, 0.2);
+  --avatar-porthole-lit: rgba(255, 255, 255, 0.16);
+  --avatar-porthole-shade: rgba(0, 0, 0, 0.4);
+  --avatar-porthole-ring: rgba(0, 0, 0, 0.3);
+  --avatar-porthole-shadow: rgba(0, 0, 0, 0.45);
+
+  --success: #34b374;
+  --error: #ff6467;
+  --tech-green: #34b374;
+  --tech-green-dark: #1a4a35;
+
+  --shimmer-bg: #272625;
+  --shimmer-highlight: #41403f;
+  --laper-etch-highlight: transparent;
+  --tooltip-arrow-edge: transparent;
+  --tooltip-arrow-stroke: var(--border);
+
+  --shadow-2xs: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.25);
+  --shadow-xs: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.25);
+  --shadow-sm: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.5), 0 1px 2px -1px hsl(0 0% 0% / 0.5);
+  --shadow: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.5), 0 1px 2px -1px hsl(0 0% 0% / 0.5);
+  --shadow-md: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.5), 0 2px 4px -1px hsl(0 0% 0% / 0.5);
+  --shadow-lg: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.5), 0 4px 6px -1px hsl(0 0% 0% / 0.5);
+  --shadow-xl: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 0.5), 0 8px 10px -1px hsl(0 0% 0% / 0.5);
+  --shadow-2xl: 0 0.125rem 0.25rem 0 hsl(0 0% 0% / 1.25);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * UI Font Presets — switchable via html[data-ui-font]
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root,
+html[data-ui-font="system"] {
+  --ui-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+    Arial, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --ui-font-number: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--ui-font-sans);
+  --font-number: var(--ui-font-number);
+}
+
+html[data-ui-font="montserrat"] {
+  --ui-font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", sans-serif;
+  --ui-font-number: "Montserrat", -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+html[data-ui-font="mono"] {
+  --ui-font-sans: "SF Mono", "JetBrains Mono", "Menlo", Monaco, "Cascadia Code",
+    Consolas, "PingFang SC", ui-monospace, monospace;
+  --ui-font-number: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Tailwind CSS v4 @theme inline — Semantic Utilities & Compressed Scale
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@theme inline {
+  /* Semantic colors */
+  --color-background: var(--background);
+  --color-panel: var(--panel);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-toggle-on: var(--toggle-on);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-window: var(--window);
+  --color-ticket-face: var(--ticket-face);
+  --color-sidebar-selected: var(--sidebar-selected);
+  --color-hover: var(--hover);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-rail-glyph: var(--rail-glyph);
+
+  /* Status & tech colors */
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --tech-green: var(--tech-green);
+  --tech-green-dark: var(--tech-green-dark);
+  --color-tech-green: var(--tech-green);
+  --color-tech-green-dark: var(--tech-green-dark);
+
+  /* Fonts */
+  --font-sans: var(--ui-font-sans);
+  --font-mono: "SF Mono", "Menlo", Monaco, "Cascadia Code", Consolas, "Courier New", monospace;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-serif-display: Georgia, "Times New Roman", "Noto Serif SC", serif;
+  --font-number: var(--ui-font-number);
+  --font-screenplay: "Courier New", Courier, "Noto Serif SC", "Songti SC", SimSun, serif;
+
+  /* Compressed Typography Scale (xs=10 / sm=12 / base=13 / lg=14 / xl=16 / 2xl=20) */
+  --text-xs: 0.625rem;
+  --text-sm: 0.75rem;
+  --text-base: 0.8125rem;
+  --text-lg: 0.875rem;
+  --text-xl: 1rem;
+  --text-2xl: 1.25rem;
+  --text-price: 2.25rem;
+  --text-display: 6rem;
+  --text-display-xl: 7.5rem;
+
+  /* Radii */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-full: 9999px;
+  --radius-window: 17.699px;
+
+  /* Shadows */
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+  --shadow-raised: var(--shadow-raised);
+
+  /* Letter spacing */
+  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+  --tracking-normal: var(--tracking-normal);
+  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+
+  /* Animations */
+  --animate-shake: shake 0.5s ease-in-out;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Motion Easing Tokens (CSS mirror of laper-design/motion EASE)
+ * Non-inline @theme emits both Tailwind utilities (ease-settle) and :root vars
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@theme {
+  --duration-motion-fast: 150ms;
+  --ease-motion-out: ease-out;
+  --ease-settle: cubic-bezier(0.22, 0.8, 0.36, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-entrance: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.2, 0, 0, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-arrive: cubic-bezier(0.25, 0.1, 0.25, 1);
+}

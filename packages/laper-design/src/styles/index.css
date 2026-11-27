@@ -1,0 +1,10 @@
+/**
+ * [INPUT]: ./tokens.css · ./animations.css · ./base.css
+ * [OUTPUT]: Single-import stylesheet entry for Laper Design (`@import "laper-design/styles";`)
+ * [POS]: packages/laper-design/src/styles/index.css
+ * [PROTOCOL]: Update this header on change.
+ */
+
+@import "./tokens.css";
+@import "./animations.css";
+@import "./base.css";

@@ -1,0 +1,96 @@
+/*
+ * Co-located Toast styles:
+ * 1. Pure-CSS stacking choreography driven by --toast-index and --toast-offset-y
+ * 2. Countdown ring animation and close-icon color transition
+ */
+
+.laper-toast-viewport {
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: height 0.15s;
+}
+
+.laper-toast {
+  --gap: 12px;
+  --peek: 12px;
+  --scale: calc(max(0, 1 - var(--toast-index) * 0.1));
+  --shrink: calc(1 - var(--scale));
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: calc(1000 - var(--toast-index));
+  transform-origin: bottom center;
+  pointer-events: auto;
+  user-select: none;
+  transform: translateX(-50%)
+    translateY(
+      calc(var(--toast-index) * var(--peek) * -1 - var(--shrink) * 100%)
+    )
+    scale(var(--scale));
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s,
+    width 0.15s,
+    height 0.15s;
+}
+
+.laper-toast[data-expanded] {
+  transform: translateX(-50%) translateY(calc(var(--toast-offset-y) * -1));
+}
+
+.laper-toast[data-behind] {
+  overflow: hidden;
+}
+
+.laper-toast-content {
+  transition: opacity 0.25s;
+}
+
+.laper-toast[data-behind] .laper-toast-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.laper-toast[data-starting] {
+  transform: translateX(-50%) translateY(150%);
+}
+
+.laper-toast[data-ending] {
+  opacity: 0;
+  transform: translateX(-50%) translateY(150%);
+  pointer-events: none;
+}
+
+.laper-toast[data-limited] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.laper-toast-viewport[data-reduced-motion],
+.laper-toast-viewport[data-reduced-motion] .laper-toast,
+.laper-toast-viewport[data-reduced-motion] .laper-toast-content {
+  transition: none;
+}
+
+@keyframes toast-progress {
+  from {
+    stroke-dashoffset: 106.814;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.toast-close-btn svg {
+  color: var(--foreground);
+  animation: toast-icon-color 3.33s ease-out forwards;
+}
+
+@keyframes toast-icon-color {
+  from {
+    color: var(--foreground);
+  }
+  to {
+    color: var(--toast-icon-color);
+  }
+}

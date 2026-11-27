@@ -1,0 +1,55 @@
+/**
+ * [INPUT]: CSS variables --mask-height, --scroll-buffer, --top-mask-height, --bottom-mask-height, --muted
+ * [OUTPUT]: .scroll-driven-mask progressive scroll-timeline edge feathering
+ * [POS]: packages/laper-design/src/signature/A4PaperContainer/scroll-driven-mask.css
+ * [PROTOCOL]: Update this header on change.
+ */
+
+@supports (animation-timeline: scroll()) {
+  .scroll-driven-mask {
+    mask-image:
+      linear-gradient(to top, transparent, var(--muted) 90%),
+      linear-gradient(to bottom, transparent 0%, var(--muted) 100%),
+      linear-gradient(var(--muted), var(--muted));
+
+    mask-size:
+      100% var(--top-mask-height),
+      100% var(--bottom-mask-height),
+      100% 100%;
+
+    mask-position:
+      0 0,
+      0 100%,
+      0 0;
+
+    mask-repeat: no-repeat, no-repeat, no-repeat;
+    mask-composite: exclude;
+
+    animation-name: show-top-mask, hide-bottom-mask;
+    animation-timeline: scroll(self), scroll(self);
+    animation-range:
+      0 var(--scroll-buffer),
+      calc(100% - var(--scroll-buffer)) 100%;
+    animation-fill-mode: both, both;
+
+    transition: --bottom-mask-height 0.8s ease-out;
+  }
+}
+
+@keyframes show-top-mask {
+  from {
+    --top-mask-height: 0px;
+  }
+  to {
+    --top-mask-height: var(--mask-height);
+  }
+}
+
+@keyframes hide-bottom-mask {
+  from {
+    --bottom-mask-height: var(--mask-height);
+  }
+  to {
+    --bottom-mask-height: 0px;
+  }
+}

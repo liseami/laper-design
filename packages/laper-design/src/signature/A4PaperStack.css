@@ -1,0 +1,110 @@
+/**
+ * [INPUT]: Semantic surface tokens (--muted, --card, --ticket-face, --foreground, --primary, --border, --background)
+ * [OUTPUT]: Three-sheet A4 paper stack elevation and punched binding rail styles (.a4-paper-*, .a4-binding-rail)
+ * [POS]: packages/laper-design/src/signature/A4PaperStack.css
+ * [PROTOCOL]: Update this header on change.
+ */
+
+.a4-paper-back {
+  background: color-mix(in srgb, var(--muted) 60%, var(--card));
+  transform: rotate(-1.4deg);
+  transform-origin: center center;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 3%, transparent);
+}
+
+.a4-paper-mid {
+  background: var(--ticket-face);
+  transform: rotate(0.75deg);
+  transform-origin: center center;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 3.5%, transparent);
+}
+
+.a4-paper-front {
+  background: linear-gradient(
+    155deg,
+    var(--card) 0%,
+    var(--card) 68%,
+    color-mix(in srgb, var(--muted) 18%, var(--card)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 65%, transparent),
+    0 1px 2px color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+
+.dark .a4-paper-front {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, white 2.5%, var(--card)) 0%,
+    var(--card) 70%,
+    color-mix(in srgb, black 10%, var(--card)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 5%, transparent),
+    0 1px 3px color-mix(in srgb, black 22%, transparent);
+}
+
+.a4-paper--interactive .a4-paper-back,
+.a4-paper--interactive .a4-paper-mid,
+.a4-paper--interactive .a4-paper-front {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease-out;
+}
+
+.group:hover .a4-paper--interactive .a4-paper-back,
+.group:focus-visible .a4-paper--interactive .a4-paper-back {
+  transform: rotate(-3.2deg);
+  box-shadow: 0 3px 8px -3px color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+.group:hover .a4-paper--interactive .a4-paper-mid,
+.group:focus-visible .a4-paper--interactive .a4-paper-mid {
+  transform: rotate(2.2deg);
+  box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--primary) 6%, transparent);
+}
+
+.group:hover .a4-paper--interactive .a4-paper-front,
+.group:focus-visible .a4-paper--interactive .a4-paper-front {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 75%, transparent),
+    0 3px 10px -3px color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.a4-binding-rail {
+  --hole-fill: color-mix(in srgb, var(--muted) 70%, var(--background));
+  --hole-rim: color-mix(in srgb, var(--foreground) 12%, transparent);
+  background-image:
+    radial-gradient(circle at 50% 22%, var(--hole-fill) 0, var(--hole-fill) 2.2px, var(--hole-rim) 2.9px, transparent 3.3px),
+    radial-gradient(circle at 50% 50%, var(--hole-fill) 0, var(--hole-fill) 2.2px, var(--hole-rim) 2.9px, transparent 3.3px),
+    radial-gradient(circle at 50% 78%, var(--hole-fill) 0, var(--hole-fill) 2.2px, var(--hole-rim) 2.9px, transparent 3.3px),
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--muted) 42%, var(--card)) 0%,
+      color-mix(in srgb, var(--muted) 22%, var(--card)) 82%,
+      color-mix(in srgb, var(--foreground) 5%, transparent) 92%,
+      transparent 100%
+    );
+  border-right: 1px dashed color-mix(in srgb, var(--border) 85%, transparent);
+}
+
+.dark .a4-binding-rail {
+  --hole-fill: color-mix(in srgb, black 26%, var(--background));
+  --hole-rim: color-mix(in srgb, white 12%, transparent);
+  background-image:
+    radial-gradient(circle at 50% 22%, var(--hole-fill) 0, var(--hole-fill) 2.2px, var(--hole-rim) 2.9px, transparent 3.3px),
+    radial-gradient(circle at 50% 50%, var(--hole-fill) 0, var(--hole-fill) 2.2px, var(--hole-rim) 2.9px, transparent 3.3px),
+    radial-gradient(circle at 50% 78%, var(--hole-fill) 0, var(--hole-fill) 2.2px, var(--hole-rim) 2.9px, transparent 3.3px),
+    linear-gradient(
+      to right,
+      color-mix(in srgb, white 2%, var(--card)) 0%,
+      transparent 84%,
+      color-mix(in srgb, black 22%, transparent) 94%,
+      transparent 100%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a4-paper--interactive .a4-paper-back,
+  .a4-paper--interactive .a4-paper-mid,
+  .a4-paper--interactive .a4-paper-front {
+    transition: none;
+  }
+}

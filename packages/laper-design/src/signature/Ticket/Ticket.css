@@ -1,0 +1,254 @@
+/**
+ * [INPUT]: Ticket geometry & letterpress tokens from styles/tokens.css
+ * [OUTPUT]: .laper-ticket shell, letterpress etched header, transparent radial-mask tear line, action stub, and .laper-ticket-tool
+ * [POS]: packages/laper-design/src/signature/Ticket/Ticket.css
+ * [PROTOCOL]: Update this header on change.
+ */
+
+.laper-ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  --edge-tone: var(--ticket-face);
+}
+
+.laper-ticket__head {
+  position: relative;
+  flex: none;
+  padding: var(--ticket-band-top) var(--ticket-band-top) 0;
+  border-top: 1px solid var(--hairline);
+  border-inline: 1px solid var(--hairline);
+  border-top-left-radius: var(--ticket-radius);
+  border-top-right-radius: var(--ticket-radius);
+  corner-shape: squircle;
+  background-color: var(--ticket-face);
+}
+
+.laper-ticket[data-head-size='brand'] .laper-ticket__head {
+  padding: 6px 6px 2px;
+}
+
+.laper-ticket[data-head-size='brand'] .laper-ticket__band {
+  height: 44px;
+  padding-inline-start: 12px;
+}
+
+.laper-ticket__band {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ticket-tool-gap);
+  height: var(--ticket-band);
+  padding-inline-start: 10px;
+  padding-inline-end: 4px;
+  font-size: var(--ticket-title);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ticket-etch-ink);
+  background: transparent;
+}
+
+.laper-ticket__title {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  color: var(--ticket-etch-ink);
+  letter-spacing: -0.01em;
+  text-shadow:
+    0 -0.5px 0 var(--ticket-etch-groove),
+    0.4px 1px 0 var(--ticket-etch-lip);
+}
+
+.laper-ticket__tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+
+.laper-ticket-tool {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  corner-shape: squircle;
+  background-color: transparent;
+  color: var(--rail-glyph);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-motion-fast) var(--ease-standard),
+    color var(--duration-motion-fast) var(--ease-standard);
+}
+
+.laper-ticket-tool:hover:not(:disabled),
+.laper-ticket-tool[data-active],
+.laper-ticket-tool[data-state='open'] {
+  background-color: var(--hover);
+  color: var(--foreground);
+}
+
+.laper-ticket-tool:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.laper-ticket__tear {
+  position: relative;
+  flex: none;
+  height: calc(2 * var(--ticket-notch));
+  width: 100%;
+  pointer-events: none;
+}
+
+.laper-ticket__tear-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--ticket-face);
+  -webkit-mask-image:
+    radial-gradient(circle var(--ticket-notch) at 0.5px 50%, transparent calc(var(--ticket-notch) - 0.25px), #000 calc(var(--ticket-notch) + 0.25px)),
+    radial-gradient(circle var(--ticket-notch) at calc(100% - 0.5px) 50%, transparent calc(var(--ticket-notch) - 0.25px), #000 calc(var(--ticket-notch) + 0.25px));
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle var(--ticket-notch) at 0.5px 50%, transparent calc(var(--ticket-notch) - 0.25px), #000 calc(var(--ticket-notch) + 0.25px)),
+    radial-gradient(circle var(--ticket-notch) at calc(100% - 0.5px) 50%, transparent calc(var(--ticket-notch) - 0.25px), #000 calc(var(--ticket-notch) + 0.25px));
+  mask-composite: intersect;
+}
+
+.laper-ticket__tear-dash {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: calc(var(--ticket-notch) + var(--ticket-tear-inset));
+  right: calc(var(--ticket-notch) + var(--ticket-tear-inset));
+  height: 1px;
+  transform: translateY(-0.5px);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--hairline-strong) 0,
+    var(--hairline-strong) var(--ticket-dash),
+    transparent var(--ticket-dash),
+    transparent calc(var(--ticket-dash) + var(--ticket-dash-gap))
+  );
+}
+
+.laper-ticket__tear-arc {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  height: 100%;
+  width: calc(var(--ticket-notch) + 1px);
+  color: var(--hairline);
+}
+
+.laper-ticket__tear-arc--left {
+  left: 0;
+}
+
+.laper-ticket__tear-arc--right {
+  right: 0;
+}
+
+.laper-ticket__lower {
+  position: relative;
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  min-height: 0;
+  border-inline: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  border-bottom-left-radius: var(--ticket-radius);
+  border-bottom-right-radius: var(--ticket-radius);
+  corner-shape: squircle;
+  background-color: var(--ticket-face);
+}
+
+.laper-ticket__stub-wrap {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  margin: calc(-1 * var(--ticket-notch)) calc(12px + var(--ticket-band-top)) 4px;
+  overflow: hidden;
+}
+
+.laper-ticket__stub {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  margin-top: -10px;
+  padding-top: 10px;
+  padding-inline: 10px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--ticket-radius);
+  corner-shape: squircle;
+  background-color: var(--card);
+  border: 1px solid var(--hairline-strong);
+  color: var(--foreground);
+  font-size: var(--ticket-title);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-motion-fast) var(--ease-standard),
+    border-color var(--duration-motion-fast) var(--ease-standard),
+    color var(--duration-motion-fast) var(--ease-standard),
+    opacity var(--duration-motion-fast) var(--ease-standard);
+}
+
+.laper-ticket__stub-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--rail-glyph);
+}
+
+.laper-ticket__stub:hover:not(:disabled) {
+  background-color: var(--hover);
+}
+
+.laper-ticket__stub:active:not(:disabled) {
+  background-color: var(--sidebar-selected);
+}
+
+.laper-ticket__stub:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ring) 45%, transparent);
+  outline-offset: -2px;
+}
+
+.laper-ticket__stub[data-locked] {
+  background-color: color-mix(in srgb, var(--card) 55%, var(--ticket-face));
+  border-color: var(--hairline);
+  color: var(--muted-foreground);
+}
+
+.laper-ticket__stub[data-locked]:hover:not(:disabled) {
+  background-color: var(--hover);
+  border-color: var(--hairline-strong);
+}
+
+.laper-ticket__stub:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.laper-ticket__body {
+  position: relative;
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  min-height: 0;
+  border-bottom-left-radius: calc(var(--ticket-radius) - 1px);
+  border-bottom-right-radius: calc(var(--ticket-radius) - 1px);
+  overflow: hidden;
+}

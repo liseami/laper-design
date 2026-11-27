@@ -1,0 +1,67 @@
+/**
+ * [INPUT]: CSS variable --ease-glide from styles/tokens.css
+ * [OUTPUT]: .thinking-trace-fade label transition, .thinking-trace-scroll-wrap feather masks, .thinking-trace-edge blur overlays, reduced-motion rules
+ * [POS]: packages/laper-design/src/ai/ThinkingTrace/ThinkingTrace.css
+ * [PROTOCOL]: Update this header on change.
+ */
+
+.thinking-trace-fade {
+  animation: thinking-trace-fade-in 0.24s var(--ease-glide) both;
+}
+
+.thinking-trace-scroll-wrap[data-fade-top="true"] {
+  mask-image: linear-gradient(to bottom, transparent 0px, black 28px, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0px, black 28px, black 100%);
+}
+
+.thinking-trace-scroll-wrap[data-fade-bottom="true"] {
+  mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 28px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 28px), transparent 100%);
+}
+
+.thinking-trace-scroll-wrap[data-fade-top="true"][data-fade-bottom="true"] {
+  mask-image: linear-gradient(to bottom, transparent 0px, black 28px, black calc(100% - 28px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0px, black 28px, black calc(100% - 28px), transparent 100%);
+}
+
+.thinking-trace-edge {
+  position: absolute;
+  left: 0;
+  right: 6px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 2;
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+}
+
+.thinking-trace-edge-top {
+  top: 0;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+}
+
+.thinking-trace-edge-bottom {
+  bottom: 0;
+  mask-image: linear-gradient(to top, black 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 0%, transparent 100%);
+}
+
+@keyframes thinking-trace-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinking-trace-fade {
+    animation: none;
+  }
+  .thinking-trace-body,
+  .thinking-trace-line {
+    transition: none !important;
+  }
+}

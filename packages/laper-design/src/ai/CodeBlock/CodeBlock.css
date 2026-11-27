@@ -1,0 +1,19 @@
+/**
+ * [INPUT]: CSS tokens --foreground / --primary / --warning and tokenize.ts kind names
+ * [OUTPUT]: Syntax color classes .code-block-token-literal / -keyword / -call
+ * [POS]: packages/laper-design/src/ai/CodeBlock/CodeBlock.css
+ * [PROTOCOL]: Update this header on change.
+ */
+
+.code-block-token-literal {
+  color: color-mix(in srgb, var(--warning) 80%, var(--foreground));
+}
+
+.code-block-token-keyword {
+  color: color-mix(in srgb, var(--primary) 85%, var(--foreground));
+}
+
+.code-block-token-call {
+  color: var(--foreground);
+  font-weight: 500;
+}

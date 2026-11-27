@@ -1,0 +1,138 @@
+/*
+ * Co-located NavRail styles driven by --rail-* geometry and spring tokens.
+ */
+
+.laper-nav-rail {
+  display: grid;
+  grid-template-rows: auto auto minmax(min-content, 1fr);
+  flex-shrink: 0;
+  row-gap: var(--rail-item-gap);
+  width: var(--rail-width);
+  height: 100%;
+  padding-inline: var(--rail-pad);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.laper-nav-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.laper-nav-rail__head,
+.laper-nav-rail__middle,
+.laper-nav-rail__foot,
+.laper-nav-rail-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--rail-item-gap);
+}
+
+.laper-nav-rail__head {
+  grid-row: 1;
+  align-self: start;
+  padding-top: var(--ticket-band-top);
+}
+
+.laper-nav-rail__middle {
+  grid-row: 2;
+}
+
+.laper-nav-rail__foot {
+  grid-row: 3;
+  align-self: end;
+}
+
+.laper-nav-rail-button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--rail-key);
+  height: var(--rail-key);
+  border-radius: var(--rail-key-radius);
+  corner-shape: squircle;
+  color: var(--rail-glyph);
+  background-color: transparent;
+  cursor: pointer;
+  transition:
+    scale var(--rail-spring-duration) var(--rail-spring),
+    background-color var(--duration-motion-fast) var(--ease-standard),
+    color var(--duration-motion-fast) var(--ease-standard);
+}
+
+@supports not (animation-timing-function: linear(0, 1)) {
+  .laper-nav-rail-button {
+    transition:
+      scale var(--duration-motion-fast) var(--ease-settle),
+      background-color var(--duration-motion-fast) var(--ease-standard),
+      color var(--duration-motion-fast) var(--ease-standard);
+  }
+}
+
+.laper-nav-rail-button:hover:not(:disabled):not([data-active]) {
+  background-color: color-mix(in srgb, var(--sidebar-selected) 60%, transparent);
+}
+
+.laper-nav-rail-button[data-active] {
+  color: var(--foreground);
+  background-color: var(--sidebar-selected);
+}
+
+.laper-nav-rail-button:active:not(:disabled) {
+  scale: var(--rail-key-press);
+}
+
+.laper-nav-rail-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.laper-nav-rail-button[data-loading] {
+  cursor: progress;
+  opacity: 1;
+}
+
+.laper-nav-rail-button--upgrade {
+  color: var(--primary);
+  background-color: color-mix(in srgb, var(--primary) 10%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.laper-nav-rail-button--upgrade:hover:not(:disabled) {
+  color: var(--primary);
+  background-color: color-mix(in srgb, var(--primary) 16%, var(--card));
+  border-color: color-mix(in srgb, var(--primary) 26%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .laper-nav-rail-button {
+    transition: none;
+  }
+
+  .laper-nav-rail-button:active:not(:disabled) {
+    scale: 1;
+  }
+}
+
+.laper-nav-rail-button__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--rail-icon);
+  height: var(--rail-icon);
+}
+
+.laper-nav-rail-slot {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--rail-key);
+  height: var(--rail-key);
+}
+
+.laper-nav-rail-slot--head {
+  height: var(--ticket-band);
+}

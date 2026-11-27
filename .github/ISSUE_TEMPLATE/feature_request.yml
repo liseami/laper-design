@@ -1,0 +1,53 @@
+name: Feature Request
+description: Propose a new component, token, motion preset, or API enhancement for laper-design.
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We welcome thoughtful proposals that align with **Laper Design's** Tactile Cinema & Editorial Paper aesthetic and zero-overshoot physics.
+
+  - type: dropdown
+    id: subpath
+    attributes:
+      label: Target Subpath
+      options:
+        - laper-design/styles
+        - laper-design/tokens
+        - laper-design/motion
+        - laper-design/caret
+        - laper-design/primitives
+        - laper-design/signature
+        - laper-design/ai
+        - laper-design/effects
+        - laper-design/charts
+        - Playground / Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What use case or UI interaction gap does this feature address?
+      placeholder: Describe the workflow or interaction challenge...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API & Behavior
+      description: Sketch the component props, token names, or interaction behavior.
+      render: tsx
+    validations:
+      required: true
+
+  - type: textarea
+    id: alignment
+    attributes:
+      label: Design System & Accessibility Notes
+      description: How does this respect light/dark semantic tokens, zero-overshoot motion (`ζ >= 1`), keyboard navigation, and zero business coupling?
+    validations:
+      required: false

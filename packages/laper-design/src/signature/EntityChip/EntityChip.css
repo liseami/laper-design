@@ -1,0 +1,12 @@
+/**
+ * [INPUT]: CSS variable --foreground and inline --entity-color
+ * [OUTPUT]: .entity-monogram tinted circular badge
+ * [POS]: packages/laper-design/src/signature/EntityChip/EntityChip.css
+ * [PROTOCOL]: Update this header on change.
+ */
+
+.entity-monogram {
+  background: color-mix(in srgb, var(--entity-color) 22%, transparent);
+  color: color-mix(in srgb, var(--entity-color) 65%, var(--foreground));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--entity-color) 30%, transparent);
+}

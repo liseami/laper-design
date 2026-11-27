@@ -1,0 +1,57 @@
+/**
+ * [INPUT]: CSS variable --foreground from styles/tokens.css
+ * [OUTPUT]: .stream-text-tail soft-blur frontier, .stream-text-caret blinking cursor, and reduced-motion fallback
+ * [POS]: packages/laper-design/src/ai/StreamText/StreamText.css
+ * [PROTOCOL]: Update this header on change.
+ */
+
+.stream-text-tail {
+  filter: blur(1.6px);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    var(--foreground) 20%,
+    color-mix(in srgb, var(--foreground) 20%, transparent)
+  );
+  mask-image: linear-gradient(
+    to right,
+    var(--foreground) 20%,
+    color-mix(in srgb, var(--foreground) 20%, transparent)
+  );
+}
+
+.stream-text-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 1.5px;
+  translate: 0 -0.5px;
+  border-radius: 1px;
+  background: var(--foreground);
+  vertical-align: text-bottom;
+  animation: stream-text-caret-blink 1s step-end infinite;
+}
+
+.stream-text-caret.is-streaming {
+  animation: none;
+}
+
+@keyframes stream-text-caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stream-text-caret {
+    animation: none;
+  }
+  .stream-text-tail {
+    filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}

@@ -1,0 +1,279 @@
+/**
+ * [INPUT]: CSS custom properties from ./tokens.css (--duration-motion-fast, --ease-*, --shimmer-*, --glow-primary, --tech-green)
+ * [OUTPUT]: Tooltip & menu CSS motion primitives, unified compositor-thread shimmer (.laper-shimmer-band),
+ *           Houdini conic electric-rotate, ear shimmer, shake/spin-slow keyframes, and .stagger-item choreography.
+ * [POS]: packages/laper-design/src/styles/animations.css — CSS motion primitives mirrored from laper-design/motion.
+ * [PROTOCOL]: Update this header on change.
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Tooltip Motion Primitive (shared by Radix Tooltip & GlobalTooltipLayer)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@keyframes laper-tooltip-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes laper-tooltip-out {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.9); }
+}
+
+.laper-tooltip-motion {
+  transform-origin: var(--radix-tooltip-content-transform-origin, var(--tooltip-origin, center));
+  animation: laper-tooltip-in var(--duration-motion-fast) var(--ease-standard) both;
+}
+
+.laper-tooltip-motion[data-state="closed"] {
+  animation-name: laper-tooltip-out;
+}
+
+.laper-tooltip-motion[data-state="instant-open"],
+.laper-tooltip-motion[data-instant] {
+  animation-duration: 0s;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Menu & Submenu Motion Primitives (mirrors VARIANTS.menuPop / submenuSlide)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@keyframes laper-menu-pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes laper-menu-pop-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(8px) scale(0.95); }
+}
+
+@keyframes laper-submenu-slide-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes laper-submenu-slide-out {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(-10px); }
+}
+
+.laper-menu-motion,
+.laper-submenu-motion {
+  transform-origin: center;
+  animation-duration: var(--duration-motion-fast);
+  animation-timing-function: var(--ease-motion-out);
+  animation-fill-mode: both;
+  will-change: opacity, transform;
+}
+
+.laper-menu-motion[data-state="open"] { animation-name: laper-menu-pop-in; }
+.laper-menu-motion[data-state="closed"] { animation-name: laper-menu-pop-out; }
+.laper-submenu-motion[data-state="open"] { animation-name: laper-submenu-slide-in; }
+.laper-submenu-motion[data-state="closed"] { animation-name: laper-submenu-slide-out; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Unified Shimmer Band — Compositor-thread transform sweep
+ * Host provides position: relative + overflow: hidden; never duplicate radius on child.
+ * Override --shimmer-tint / --shimmer-peak / --shimmer-duration on host to customize.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@keyframes laper-shimmer-sweep {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+
+.laper-avatar-sweep {
+  animation: laper-shimmer-sweep var(--shimmer-duration) linear infinite;
+}
+
+.laper-shimmer-band {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent var(--shimmer-edge-in),
+    color-mix(in srgb, var(--shimmer-tint) var(--shimmer-peak), transparent) 50%,
+    transparent var(--shimmer-edge-out)
+  );
+  animation: laper-shimmer-sweep var(--shimmer-duration) linear infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Micro-interaction Keyframes & Edge Glow
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.glow-input {
+  border-color: var(--border);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.glow-input:hover,
+.glow-input:focus-within {
+  border-color: var(--primary);
+  box-shadow: var(--glow-primary);
+}
+
+/* Single-pass text shimmer highlight (used by CardEars) */
+@keyframes ear-text-shimmer {
+  0%   { background-position: 150% center; }
+  100% { background-position: -50% center; }
+}
+
+.ear-text-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    currentColor 38%,
+    var(--tech-green) 50%,
+    currentColor 62%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: ear-text-shimmer 0.75s ease-out 1;
+}
+
+/* CSS Houdini conic-gradient angle for ElectricBorder & SelectionCapsule */
+@property --electric-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes electric-rotate {
+  from { --electric-angle: 0deg; }
+  to   { --electric-angle: 360deg; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Staggered Entrance Choreography (.stagger-item)
+ * Pure CSS compositor-thread stagger driven by inline --stagger-i & --stagger-step.
+ * Final frame always resets transform/filter to none to avoid permanent GPU layer leaks.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+.stagger-item {
+  --stagger-i: 0;
+  --stagger-step: 45ms;
+  --stagger-dur: 380ms;
+  animation-duration: var(--stagger-dur);
+  animation-delay: calc(var(--stagger-i) * var(--stagger-step));
+  animation-fill-mode: both;
+  animation-timing-function: var(--ease-settle);
+}
+
+@keyframes stagger-cards {
+  from { opacity: 0; transform: translate3d(-40px, 0, 0) rotate(-8deg); }
+  to   { opacity: 1; transform: none; }
+}
+.stagger-item--cards { animation-name: stagger-cards; }
+
+@keyframes stagger-reel {
+  from { opacity: 0; transform: translate3d(-28px, 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+.stagger-item--reel { animation-name: stagger-reel; }
+
+@keyframes stagger-list {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+.stagger-item--list { animation-name: stagger-list; }
+
+@keyframes stagger-grid {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: none; }
+}
+.stagger-item--grid { animation-name: stagger-grid; }
+
+@keyframes stagger-slide {
+  from { opacity: 0; transform: translate3d(60px, 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+.stagger-item--slide {
+  animation-name: stagger-slide;
+  animation-timing-function: var(--ease-drawer);
+}
+
+@keyframes stagger-settle {
+  from { opacity: 0; transform: translate3d(0, var(--settle-from, 36px), 0) scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+.stagger-item--settle { animation-name: stagger-settle; }
+
+@keyframes stagger-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.stagger-item--fade { animation-name: stagger-fade; }
+
+@keyframes stagger-fly-move {
+  from {
+    transform: translate3d(var(--fly-x), var(--fly-y), 0)
+      rotate(var(--fly-rot))
+      rotateX(var(--fly-rx))
+      rotateY(var(--fly-ry))
+      scale(0.3);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes stagger-fly-fade {
+  from { opacity: 0; filter: blur(16px); }
+  to   { opacity: 1; filter: none; }
+}
+
+.stagger-item--fly {
+  --fly-x: 0px;
+  --fly-y: 0px;
+  --fly-rot: 0deg;
+  --fly-rx: 0deg;
+  --fly-ry: 0deg;
+  --stagger-dur: 1250ms;
+  animation-name: stagger-fly-move, stagger-fly-fade;
+  animation-duration: var(--stagger-dur), calc(var(--stagger-dur) * 0.8);
+  animation-timing-function: var(--ease-arrive), var(--ease-standard);
+  transform-style: preserve-3d;
+}
+
+@keyframes stagger-deal {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--deal-x), var(--deal-y), 0)
+      rotate(var(--deal-rot))
+      scale(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.stagger-item--deal {
+  --deal-x: 0px;
+  --deal-y: 0px;
+  --deal-rot: -6deg;
+  --stagger-step: 90ms;
+  --stagger-dur: 550ms;
+  animation-name: stagger-deal;
+  animation-timing-function: var(--ease-glide);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger-item,
+  .laper-shimmer-band,
+  .laper-avatar-sweep,
+  .ear-text-shimmer {
+    animation: none !important;
+  }
+}

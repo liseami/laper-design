@@ -1,0 +1,41 @@
+/*
+ * Co-located ResizeHandle styles.
+ * Transparent col-resize seam of width --shell-gap revealing a centered pill bar on hover/focus/active.
+ */
+
+.laper-resize-handle {
+  --resize-handle-line: 3px;
+
+  position: relative;
+  flex-shrink: 0;
+  align-self: stretch;
+  width: var(--shell-gap);
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.laper-resize-handle::after {
+  content: '';
+  position: absolute;
+  inset-block: 12px;
+  left: 50%;
+  width: var(--resize-handle-line);
+  translate: -50% 0;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--muted-foreground) 28%, transparent);
+  opacity: 0;
+  transition:
+    opacity var(--duration-motion-fast) var(--ease-standard),
+    background-color var(--duration-motion-fast) var(--ease-standard);
+}
+
+.laper-resize-handle:hover::after,
+.laper-resize-handle:focus-visible::after {
+  opacity: 1;
+}
+
+.laper-resize-handle[data-active]::after {
+  opacity: 1;
+  background-color: color-mix(in srgb, var(--primary) 42%, transparent);
+}

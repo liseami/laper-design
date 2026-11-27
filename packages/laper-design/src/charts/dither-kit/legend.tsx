@@ -1,0 +1,64 @@
+/**
+ * [INPUT]: ./common-context · ./lib · ./palette
+ * [OUTPUT]: Legend interactive series legend + LegendProps
+ * [POS]: packages/laper-design/src/charts/dither-kit/legend.tsx
+ * [PROTOCOL]: Update this header on change.
+ */
+
+import { useCommonChart } from './common-context';
+import { cn } from './lib';
+import { rgb } from './palette';
+
+export interface LegendProps {
+  isClickable?: boolean;
+  align?: 'left' | 'center' | 'right';
+}
+
+export function Legend({ isClickable = false, align = 'right' }: LegendProps) {
+  const chart = useCommonChart();
+
+  return (
+    <div
+      className={cn(
+        'pointer-events-none absolute inset-x-0 top-0 flex flex-wrap gap-3 px-1',
+        align === 'right' && 'justify-end',
+        align === 'center' && 'justify-center',
+        align === 'left' && 'justify-start',
+      )}
+    >
+      {chart.names.map((name) => {
+        const seed = chart.seedOf(name);
+        const emphasis = chart.selectedDataKey ?? chart.focusDataKey;
+        const dimmed = emphasis !== null && emphasis !== name;
+        return (
+          <button
+            key={name}
+            type="button"
+            disabled={!isClickable}
+            aria-pressed={isClickable ? chart.selectedDataKey === name : undefined}
+            onClick={() =>
+              chart.selectDataKey(chart.selectedDataKey === name ? null : name)
+            }
+            onPointerEnter={() => chart.setFocusDataKey(name)}
+            onPointerLeave={() => chart.setFocusDataKey(null)}
+            onFocus={() => chart.setFocusDataKey(name)}
+            onBlur={() => chart.setFocusDataKey(null)}
+            className={cn(
+              'flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground transition-opacity',
+              isClickable && 'pointer-events-auto cursor-pointer hover:text-foreground',
+              dimmed && 'opacity-40',
+            )}
+          >
+            <span
+              className="size-2 rounded-[1px]"
+              style={{ backgroundColor: rgb(seed.fill) }}
+            />
+            {chart.labelOf(name)}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+Legend.chartLayer = 'dom';

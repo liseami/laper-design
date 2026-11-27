@@ -1,0 +1,49 @@
+/**
+ * [INPUT]: Host CSS variables (--muted-foreground, --foreground, --shimmer-edge-in, --shimmer-edge-out, --shimmer-duration)
+ * [OUTPUT]: Pure CSS shimmer text sweep (.shimmer-text and @keyframes shimmer-flow)
+ * [POS]: packages/laper-design/src/ai/ShimmerText/shimmer.css
+ * [PROTOCOL]: Update this header on change.
+ */
+
+.shimmer-text {
+  --shimmer-base-color: var(--muted-foreground);
+  --shimmer-highlight-color: var(--foreground);
+
+  display: inline-block;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent var(--shimmer-edge-in),
+      color-mix(in srgb, var(--shimmer-highlight-color) 55%, var(--shimmer-base-color)) 50%,
+      transparent var(--shimmer-edge-out)
+    ),
+    linear-gradient(
+      var(--shimmer-base-color),
+      var(--shimmer-base-color)
+    );
+  background-size: 200% 100%, 100% 100%;
+  background-repeat: no-repeat;
+
+  animation: shimmer-flow var(--shimmer-duration) linear infinite;
+}
+
+@keyframes shimmer-flow {
+  0% {
+    background-position: 100% center, 0 center;
+  }
+  100% {
+    background-position: -100% center, 0 center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-text {
+    animation: none;
+    background-image: none;
+    color: var(--shimmer-base-color);
+  }
+}

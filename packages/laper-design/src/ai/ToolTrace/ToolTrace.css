@@ -1,0 +1,33 @@
+/**
+ * [INPUT]: CSS variable --ease-glide from styles/tokens.css
+ * [OUTPUT]: .tool-trace-row entrance animation and reduced-motion fallback
+ * [POS]: packages/laper-design/src/ai/ToolTrace/ToolTrace.css
+ * [PROTOCOL]: Update this header on change.
+ */
+
+.tool-trace-row {
+  animation: tool-trace-rise 0.24s var(--ease-glide) both;
+}
+
+@keyframes tool-trace-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-trace-row {
+    animation: none;
+  }
+
+  .tool-trace-list {
+    transition: none !important;
+  }
+}
