@@ -1,3 +1,87 @@
 @import "tailwindcss";
 @import "laper-design/styles";
 @source "../../../packages/laper-design/src";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Playground Typography Wiring & Gallery Stage Surfaces
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@theme inline {
+  --radius-card: 0.875rem;
+}
+
+:root {
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+  --font-screenplay: "Courier Prime", "Courier New", Courier, serif;
+}
+
+html[data-ui-font="system"] {
+  --ui-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+  --ui-font-number: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html[data-ui-font="montserrat"] {
+  --ui-font-sans: "Montserrat", "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --ui-font-number: "Montserrat", "Inter", -apple-system, sans-serif;
+}
+
+html[data-ui-font="mono"] {
+  --ui-font-sans: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, ui-monospace, monospace;
+  --ui-font-number: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Architectural Specimen Stage Backdrops (Light & Dark Adaptive)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Diagonal 45° transparency-proof stripes (proves true radial-mask notch cutouts) */
+.stage-striped {
+  background-color: var(--window);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0px,
+    transparent 10px,
+    color-mix(in srgb, var(--foreground) 4.5%, transparent) 10px,
+    color-mix(in srgb, var(--foreground) 4.5%, transparent) 11.5px
+  );
+}
+
+.dark .stage-striped {
+  background-color: var(--window);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0px,
+    transparent 10px,
+    color-mix(in srgb, var(--foreground) 6.5%, transparent) 10px,
+    color-mix(in srgb, var(--foreground) 6.5%, transparent) 11.5px
+  );
+}
+
+/* Subtle architectural drafting dot paper */
+.stage-dot-grid {
+  background-color: var(--panel);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) 13%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+.dark .stage-dot-grid {
+  background-color: var(--panel);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) 14%, transparent) 1px,
+    transparent 1px
+  );
+}
+
+/* Readable editorial code block typography inside Specimen & Overview */
+.specimen-code code {
+  font-size: 12.5px;
+  line-height: 1.7;
+}

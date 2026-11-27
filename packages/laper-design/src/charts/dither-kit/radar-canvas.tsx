@@ -17,7 +17,7 @@ import {
   OFF_TIER,
   prefersReducedMotion,
 } from './dither-paint';
-import { rgb } from './palette';
+import { getPaletteVersion, rgb } from './palette';
 import { distToPolygonEdge, pointInPolygon, polarX, polarY } from './polar';
 import { usePolarChart } from './polar-context';
 
@@ -183,7 +183,7 @@ export function RadarCanvas() {
         needsFill = true;
       }
 
-      const paintSig = s.configKeys.map((k) => s.variantOf(k)).join(',');
+      const paintSig = `${getPaletteVersion()}|${s.configKeys.map((k) => s.variantOf(k)).join(',')}`;
       if (paintSig !== lastPaintSig) {
         lastPaintSig = paintSig;
         needsFill = true;

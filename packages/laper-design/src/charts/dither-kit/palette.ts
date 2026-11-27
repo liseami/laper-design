@@ -1,9 +1,11 @@
 /**
- * [INPUT]: CSS custom properties --laper-dither-*-{fill,line,star} (SSR-safe)
- * [OUTPUT]: DitherColor · DitherSeed · PALETTE · isDitherColor · seedOfColor · clearPaletteCache · rgb
- * [POS]: packages/laper-design/src/charts/dither-kit/palette.ts — single color boundary for canvas renderers
+ * [INPUT]: CSS custom properties --laper-dither-*-{fill,line,star} · ../../utils/darkMode (subscribeDarkMode, SSR-safe)
+ * [OUTPUT]: DitherColor · DitherSeed · PALETTE · isDitherColor · seedOfColor · clearPaletteCache · getPaletteVersion · subscribePaletteChange · rgb
+ * [POS]: packages/laper-design/src/charts/dither-kit/palette.ts — single color boundary for canvas renderers with automatic dark-mode invalidation
  * [PROTOCOL]: Update this header on change.
  */
+
+import { subscribeDarkMode } from '../../utils/darkMode';
 
 export const COLOR_NAMES = [
   'green',
@@ -34,6 +36,29 @@ const FALLBACK_SEED: DitherSeed = Object.freeze({
 });
 
 const seedCache = new Map<DitherColor, DitherSeed>();
+const paletteListeners = new Set<() => void>();
+let paletteVersion = 0;
+let darkModeSubscribed = false;
+
+const notifyPaletteChange = (): void => {
+  paletteVersion += 1;
+  for (const listener of [...paletteListeners]) {
+    try {
+      listener();
+    } catch {
+      // Isolate listener failure so other mounted charts still repaint
+    }
+  }
+};
+
+const ensureDarkModeSubscription = (): void => {
+  if (darkModeSubscribed || typeof document === 'undefined') return;
+  darkModeSubscribed = true;
+  subscribeDarkMode(() => {
+    seedCache.clear();
+    notifyPaletteChange();
+  });
+};
 
 const parseChannels = (value: string, fallback: RgbChannels): RgbChannels => {
   const parts = value.trim().split(/\s+/).map(Number);
@@ -48,13 +73,25 @@ export const isDitherColor = (value: unknown): value is DitherColor =>
 
 export const clearPaletteCache = (): void => {
   seedCache.clear();
+  notifyPaletteChange();
+};
+
+export const getPaletteVersion = (): number => paletteVersion;
+
+export const subscribePaletteChange = (listener: () => void): (() => void) => {
+  ensureDarkModeSubscription();
+  paletteListeners.add(listener);
+  return () => {
+    paletteListeners.delete(listener);
+  };
 };
 
 export function seedOfColor(input?: string): DitherSeed {
   const color: DitherColor = isDitherColor(input) ? input : 'grey';
+  if (typeof document === 'undefined') return FALLBACK_SEED;
+  ensureDarkModeSubscription();
   const cached = seedCache.get(color);
   if (cached) return cached;
-  if (typeof document === 'undefined') return FALLBACK_SEED;
 
   const styles = getComputedStyle(document.documentElement);
   const seed: DitherSeed = Object.freeze({

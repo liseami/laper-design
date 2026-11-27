@@ -7,11 +7,16 @@
 
 'use client';
 
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore } from 'react';
 import { type ChartConfig, type ChartMargins, useRevision } from './chart-context';
 import type { CommonChartContextValue } from './common-context';
 import type { BloomInput, DitherVariant } from './dither-paint';
-import { type DitherSeed, seedOfColor } from './palette';
+import {
+  type DitherSeed,
+  getPaletteVersion,
+  seedOfColor,
+  subscribePaletteChange,
+} from './palette';
 import { type PieSlice, pieSlices, type RadarAxis, radarAxes } from './polar';
 import type { ChartDataRow } from './scales';
 import type { ChartDimensions } from './use-chart-dimensions';
@@ -163,7 +168,17 @@ export function usePolarController({
   const centerX = plotWidth / 2;
   const centerY = plotHeight / 2;
 
-  const seedOf = useCallback((key: string) => seedOfColor(config[key]?.color ?? 'grey'), [config]);
+  const paletteVersion = useSyncExternalStore(
+    subscribePaletteChange,
+    getPaletteVersion,
+    () => 0,
+  );
+
+  const seedOf = useCallback(
+    (key: string) => seedOfColor(config[key]?.color ?? 'grey'),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [config, paletteVersion],
+  );
   const variantOf = useCallback(
     (key: string): DitherVariant => variants[key] ?? variants['*'] ?? 'gradient',
     [variants],

@@ -83,12 +83,13 @@ export default defineConfig({
       'utf8',
     );
 
-    // Emit dist/styles/index.css bundling foundation + aggregated component styles
+    // Emit dist/styles/index.css bundling foundation + aggregated component styles + Tailwind v4 @source scan
     const indexCss = [
       '@import "./tokens.css";',
       '@import "./animations.css";',
       '@import "./base.css";',
       '@import "./components.css";',
+      '@source "../";',
       '',
     ].join('\n');
     writeFileSync(join(stylesDist, 'index.css'), indexCss, 'utf8');

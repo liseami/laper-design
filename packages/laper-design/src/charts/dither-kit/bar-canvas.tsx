@@ -1,5 +1,5 @@
 /**
- * [INPUT]: react · ../../utils (createFrameTask) · ./chart-context · ./dither-paint
+ * [INPUT]: react · ../../utils (createFrameTask) · ./chart-context · ./dither-paint · ./palette
  * [OUTPUT]: BarCanvas — dithered grouped/stacked bar canvas renderer with wave entrance and bloom
  * [POS]: packages/laper-design/src/charts/dither-kit/bar-canvas.tsx
  * [PROTOCOL]: Update this header on change.
@@ -18,6 +18,7 @@ import {
   paintColumn,
   prefersReducedMotion,
 } from './dither-paint';
+import { getPaletteVersion } from './palette';
 
 const STAGGER = 0.55;
 
@@ -169,7 +170,7 @@ export function BarCanvas() {
         intensity = itTarget;
       }
 
-      const paintSig = `${s.stackType}|${s.configKeys
+      const paintSig = `${getPaletteVersion()}|${s.stackType}|${s.configKeys
         .map((k) => s.seriesSpecs[k]?.variant ?? '')
         .join(',')}`;
       if (paintSig !== lastPaintSig) {

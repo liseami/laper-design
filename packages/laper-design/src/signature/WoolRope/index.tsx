@@ -1,11 +1,12 @@
 /**
- * [INPUT]: React memo and co-located ./WoolRope.css
- * [OUTPUT]: WoolRope four-strand SVG rope primitive, WoolEyelet recessed anchor, WoolPoint, WoolRopeProps, WoolEyeletProps, SHADOW_OFFSET, HI_OFFSET
+ * [INPUT]: React memo/CSSProperties, cn from ../../utils, and co-located ./WoolRope.css
+ * [OUTPUT]: WoolRope four-strand SVG rope primitive, WoolEyelet recessed anchor (inline-relative by default or centered-absolute via x/y), WoolPoint, WoolRopeProps, WoolEyeletProps, SHADOW_OFFSET, HI_OFFSET
  * [POS]: packages/laper-design/src/signature/WoolRope/index.tsx
  * [PROTOCOL]: Update this header on change.
  */
 
-import { memo } from 'react';
+import { type CSSProperties, memo } from 'react';
+import { cn } from '../../utils';
 import './WoolRope.css';
 
 export interface WoolPoint {
@@ -21,7 +22,12 @@ export interface WoolRopeProps {
 }
 
 export interface WoolEyeletProps {
+  /** Optional X coordinate (px number or CSS length/percentage); enables centered absolute positioning */
+  x?: number | string;
+  /** Optional Y coordinate (px number or CSS length/percentage); enables centered absolute positioning */
+  y?: number | string;
   className?: string;
+  style?: CSSProperties;
 }
 
 export const SHADOW_OFFSET = 1.6;
@@ -52,8 +58,29 @@ export const WoolRope = memo(function WoolRope({ a, b, vertical = false, classNa
   );
 });
 
-export const WoolEyelet = memo(function WoolEyelet({ className = '' }: WoolEyeletProps) {
-  return <span aria-hidden className={`wool-eyelet ${className}`.trim()} />;
+function toCssCoord(value: number | string): string {
+  return typeof value === 'number' ? `${value}px` : value;
+}
+
+export const WoolEyelet = memo(function WoolEyelet({ x, y, className, style }: WoolEyeletProps) {
+  const isPositioned = x !== undefined || y !== undefined;
+  const resolvedStyle: CSSProperties | undefined = isPositioned
+    ? {
+        position: 'absolute',
+        ...(x !== undefined ? { left: toCssCoord(x) } : {}),
+        ...(y !== undefined ? { top: toCssCoord(y) } : {}),
+        transform: 'translate(-50%, -50%)',
+        ...style,
+      }
+    : style;
+
+  return (
+    <span
+      aria-hidden
+      className={cn('wool-eyelet', !isPositioned && 'relative', className)}
+      style={resolvedStyle}
+    />
+  );
 });
 
 export default WoolRope;

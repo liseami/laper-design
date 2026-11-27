@@ -1,11 +1,13 @@
 /**
- * [INPUT]: Tailwind CSS v4 @theme / @theme inline directives
- * [OUTPUT]: Light (:root) and dark (.dark) semantic surface ladder, Racing Green accent,
- *           compressed typography scale, squircle geometry, shell/rail/ticket metrics,
+ * [INPUT]: Tailwind CSS v4 @custom-variant / @theme / @theme inline directives
+ * [OUTPUT]: Class-based dark variant (.dark), light (:root) and dark (.dark) semantic surface ladder,
+ *           Racing Green accent, compressed typography scale, squircle geometry, shell/rail/ticket metrics,
  *           tactile optics (receipt, ticket, avatar, shimmer, glow, dither-kit), and motion easings.
  * [POS]: packages/laper-design/src/styles/tokens.css — single source of truth for CSS design tokens.
  * [PROTOCOL]: Update this header on change.
  */
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ═══════════════════════════════════════════════════════════════════════════
  * Semantic Surface & Color Tokens — Light Mode
@@ -282,6 +284,29 @@
   --error: #ff6467;
   --tech-green: #34b374;
   --tech-green-dark: #1a4a35;
+
+  /* Dither-kit Canvas RGB channel tokens — lifted for warm obsidian dark surfaces */
+  --laper-dither-green-fill: 52 179 116;
+  --laper-dither-green-line: 120 218 168;
+  --laper-dither-green-star: 196 242 216;
+  --laper-dither-blue-fill: 88 166 255;
+  --laper-dither-blue-line: 165 210 255;
+  --laper-dither-blue-star: 218 236 255;
+  --laper-dither-purple-fill: 174 140 255;
+  --laper-dither-purple-line: 214 194 255;
+  --laper-dither-purple-star: 238 228 255;
+  --laper-dither-pink-fill: 250 120 205;
+  --laper-dither-pink-line: 255 186 228;
+  --laper-dither-pink-star: 255 220 242;
+  --laper-dither-orange-fill: 255 172 78;
+  --laper-dither-orange-line: 255 208 150;
+  --laper-dither-orange-star: 255 232 196;
+  --laper-dither-red-fill: 255 100 103;
+  --laper-dither-red-line: 255 168 166;
+  --laper-dither-red-star: 255 212 208;
+  --laper-dither-grey-fill: 152 151 149;
+  --laper-dither-grey-line: 194 193 190;
+  --laper-dither-grey-star: 226 225 222;
 
   --shimmer-bg: #272625;
   --shimmer-highlight: #41403f;

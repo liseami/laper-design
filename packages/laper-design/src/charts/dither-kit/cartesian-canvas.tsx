@@ -18,7 +18,7 @@ import {
   prefersReducedMotion,
   resample,
 } from './dither-paint';
-import { rgb } from './palette';
+import { getPaletteVersion, rgb } from './palette';
 
 interface SeriesTargets {
   top: number[];
@@ -190,7 +190,7 @@ function startCartesianLoop({
 
     const marker = s.hoverIndex != null ? s.hoverIndex : s.markerIndex;
     const winkDue = !reduce && now - last >= 100;
-    const paintSig = `${s.stackType}|${s.configKeys
+    const paintSig = `${getPaletteVersion()}|${s.stackType}|${s.configKeys
       .map((k) => s.seriesSpecs[k]?.variant ?? '')
       .join(',')}`;
     const sigChanged = paintSig !== lastPaintSig;

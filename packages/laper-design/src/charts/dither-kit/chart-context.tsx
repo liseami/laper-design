@@ -6,10 +6,16 @@
  */
 
 import type { ScaleLinear } from 'd3-scale';
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore } from 'react';
 import type { CommonChartContextValue } from './common-context';
 import type { BloomInput, DitherVariant } from './dither-paint';
-import { type DitherColor, type DitherSeed, seedOfColor } from './palette';
+import {
+  type DitherColor,
+  type DitherSeed,
+  getPaletteVersion,
+  seedOfColor,
+  subscribePaletteChange,
+} from './palette';
 import {
   buildBandScale,
   buildXScale,
@@ -266,7 +272,17 @@ export function useChartController({
   );
   const y = useMemo(() => buildYScale(max, plotHeight), [max, plotHeight]);
 
-  const seedOf = useCallback((key: string) => seedOfColor(config[key]?.color ?? 'grey'), [config]);
+  const paletteVersion = useSyncExternalStore(
+    subscribePaletteChange,
+    getPaletteVersion,
+    () => 0,
+  );
+
+  const seedOf = useCallback(
+    (key: string) => seedOfColor(config[key]?.color ?? 'grey'),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [config, paletteVersion],
+  );
 
   const common: CommonChartContextValue = {
     names: configKeys,

@@ -65,18 +65,18 @@ export const LetterPaper = ({
     )}
 
     {(title || subtitle) && (
-      <div className="px-6 py-4 border-b border-border/30 bg-gradient-to-b from-background to-muted relative">
-        {title && <h1 className="text-xl font-bold text-foreground mb-1">{title}</h1>}
+      <div className="pl-10 pr-6 py-4 border-b border-border/30 bg-gradient-to-b from-background to-muted relative">
+        {title && <h3 className="text-xl font-bold text-foreground mb-1 last:mb-0">{title}</h3>}
         {subtitle && <p className="text-xs text-muted-foreground/70">{subtitle}</p>}
-        <div aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 flex flex-col gap-8">
-          <div className="w-2 h-2 rounded-full bg-border/40" />
-          <div className="w-2 h-2 rounded-full bg-border/40" />
-          <div className="w-2 h-2 rounded-full bg-border/40" />
+        <div aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 flex flex-col gap-2.5">
+          <div className="w-2 h-2 rounded-full bg-border/50 ring-1 ring-border/40" />
+          <div className="w-2 h-2 rounded-full bg-border/50 ring-1 ring-border/40" />
+          <div className="w-2 h-2 rounded-full bg-border/50 ring-1 ring-border/40" />
         </div>
       </div>
     )}
 
-    <div className={cn('relative z-10 flex-1 min-h-0 overflow-y-auto scrollbar-hide', bodyClassName)}>
+    <div className={cn('relative z-10 flex-1 min-h-0 overflow-y-auto scrollbar-hide pl-10 pr-6 py-4', bodyClassName)}>
       {children}
     </div>
   </motion.div>

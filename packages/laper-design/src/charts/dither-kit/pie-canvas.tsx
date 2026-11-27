@@ -15,7 +15,7 @@ import {
   OFF_TIER,
   prefersReducedMotion,
 } from './dither-paint';
-import { rgb } from './palette';
+import { getPaletteVersion, rgb } from './palette';
 import { sliceAtAngle } from './polar';
 import { usePolarChart } from './polar-context';
 
@@ -170,7 +170,7 @@ export function PieCanvas() {
         needsFill = true;
       }
 
-      const paintSig = `${s.innerRadius}|${s.pie
+      const paintSig = `${getPaletteVersion()}|${s.innerRadius}|${s.pie
         .map((sl) => s.variantOf(sl.name))
         .join(',')}`;
       if (paintSig !== lastPaintSig) {
