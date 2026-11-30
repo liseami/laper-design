@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **BREAKING**: `BlurText`, `ShinyText`, `Waves`, `PrismaticBurst` (+ its shader and color helper exports), `Prism`, `RainbowAurora` from `laper-design/effects`, and `ElectricBorder`, `OrbitImages` from `laper-design/signature`. They were adapted from React Bits, whose MIT + Commons Clause license forbids redistribution in a bundle. Install them from [reactbits.dev](https://reactbits.dev) instead.
+- **BREAKING**: `GeneratingOverlay` and `GENERATING_FALLBACK_COLOR` from `laper-design/effects`.
+
+### Changed
+
+- `Button variant="prismatic"` renders a pure-CSS gradient surface. It no longer mounts a WebGL burst layer.
+- Caret attribution now credits `LengineerC/vscode-neovide-cursor` (MIT) directly.
+
+### Added
+
+- `THIRD_PARTY_NOTICES.md` with every third-party source, author, and license.
+- `[SOURCE]` attribution lines in every vendored file header (`charts/dither-kit/*`, `caret/physics.ts`, `effects/Aurora.tsx`).
+- Playground: source credit lines on specimens; React Bits demos isolated in `apps/playground/src/vendor/react-bits/`.
+- README screenshots, tech stack table, and architecture diagram.
+
 ## [0.1.0] - Initial Public Release
 
 Initial standalone open-source extraction of Laper Design as a tree-shakeable React 18/19 + Tailwind CSS v4 component and token library with 12 subpath exports, zero proprietary icons (`lucide-react` throughout), and zero external i18n runtime dependencies.

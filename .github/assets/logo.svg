@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="224" viewBox="0 0 224 224" fill="none">
+  <title>Laper Design</title>
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#23603f"/>
+      <stop offset="1" stop-color="#1a4a35"/>
+    </linearGradient>
+  </defs>
+  <path d="M112 8C188 8 216 36 216 112C216 188 188 216 112 216C36 216 8 188 8 112C8 36 36 8 112 8Z" fill="url(#face)"/>
+  <path d="M112 8C188 8 216 36 216 112C216 188 188 216 112 216C36 216 8 188 8 112C8 36 36 8 112 8Z" stroke="#0a0a09" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M82 58V152H146" stroke="#fefdfc" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="160" cy="70" r="9" fill="#34b374"/>
+</svg>

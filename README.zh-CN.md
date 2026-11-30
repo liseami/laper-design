@@ -1,77 +1,76 @@
-<div align="center">
+<p align="center">
+  <a href="https://github.com/liseami/laper-design">
+    <img src=".github/assets/logo.svg" alt="Laper Design" width="112">
+  </a>
+</p>
 
-```text
-    _                                   _           _
-   | |   __ _ _ __   ___ _ __        __| | ___  ___(_) __ _ _ __
-   | |  / _` | '_ \ / _ \ '__|____  / _` |/ _ \/ __| |/ _` | '_ \
-   | | | (_| | |_) |  __/ | |_____|| (_| |  __/\__ \ | (_| | | | |
-   |_|__\__,_| .__/ \___|_|         \__,_|\___||___/_|\__, |_| |_|
-             |_|                                      |___/
-```
+<h1 align="center">Laper Design</h1>
 
-**面向 React 18/19 与 Tailwind CSS v4 的触感电影与编辑纸张设计系统**
+<p align="center">
+  <b>触感电影与编辑纸张设计系统：暖纸表面、零过冲物理、AI 原生流式组件。</b><br>
+  <sub>A tactile cinema &amp; editorial paper design system for React and Tailwind CSS v4.</sub>
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-1a4a35.svg)](./LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6.svg)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4.svg)](https://tailwindcss.com/)
-[![Radix UI](https://img.shields.io/badge/Primitives-Radix_UI-181716.svg)](https://www.radix-ui.com/)
-[![Icons: Lucide](https://img.shields.io/badge/Icons-Lucide-f56565.svg)](https://lucide.dev/)
-[![Bun](https://img.shields.io/badge/Workspace-Bun-f9f1e1.svg)](https://bun.sh/)
+<p align="center">
+  <a href="#快速开始"><b>快速开始</b></a> ·
+  <a href="#截图">截图</a> ·
+  <a href="#设计理念">设计理念</a> ·
+  <a href="#包含内容">包含内容</a> ·
+  <a href="#架构">架构</a> ·
+  <a href="#技术栈">技术栈</a> ·
+  <a href="#致谢与来源">致谢与来源</a> ·
+  <a href="#常见问题">常见问题</a> ·
+  <a href="README.md">English</a>
+</p>
 
-[English](./README.md) · 简体中文
-
-</div>
-
----
-
-**Laper Design**（`laper-design`）是一套从专业协作剧本与创意工作室产品中提炼出的独立、可按需 Tree-shake 的 React 设计系统。它拒绝千篇一律的毛玻璃堆叠与弹跳式 SaaS 默认样式，将**暖纸阶梯表面**、**精致紧凑的编辑排版**、**零过冲临界阻尼物理动效**、**AI 原生流式交互原语**、**WebGL2 粒子化尘与抖动 Canvas 图表**以及 **Zed 风格全局丝滑光标**统一在一套克制而富有触感的架构中。
-
-## 为什么选择 Laper Design？
-
-- **触感电影与编辑纸张美学** — 以暖中性纸阶构建层级（亮色 `#f1f0ee → #faf9f8 → #fefdfc`，暗色 `#0a0a09 → #181716 → #1a1918`），以**英国赛车绿 Racing Green**（`#1a4a35` / `#34b374`）作为唯一主色锚点。全局采用连续曲率超椭圆圆角（`corner-shape: squircle`）并自带 Safari/WebKit 自动收敛降级；排版采用紧凑阶梯（`10 / 12 / 13 / 14 / 16 / 20px`）；重复卡片严禁 `backdrop-blur` 风暴。
-- **拟物纸张与签名组件** — 纯 CSS 几何与 SVG 精度打造的物理质感原语：`Receipt` 小票家族（`ReceiptPaper` 真透明径向遮罩切口、1px SVG 弧线、贴廓 `drop-shadow` 与 `flat`/`inked`/`meter` 条形码 `ReceiptBarcode`）、`Ticket` 与 `TicketTool`（三层物理蚀刻票头与双孔撕线）、`Keycap` 键帽（由单一基色自动派生四要素表面）、`WoolRope` 毛线穿孔、`CardEars` 档案夹耳朵、`ElectricBorder`、`LetterPaper`、`A4PaperContainer`、`A4PaperStack` 与 `AvatarGenerator`。
-- **AI 原生交互原语** — 专为流式大语言模型与 Agent 工作流打磨：`ThinkingTrace`（思考折叠轨）、`ToolTrace`（工具调用轨）、`GlideMenu`（单层滑行高亮菜单）、`StreamText`（模糊尾流式揭字）、`PixelLoader`、`CodeBlock`、`ShimmerText` 与 `GeneratingOverlay`。
-- **零过冲统一物理动效引擎** — 全套动效令牌唯一真相源（`DUR` / `EASE` / `EASE_CSS` / `SPRING` / `TRANSITION` / `VARIANTS` / `SCALE` / `CARET` / `DUST`），全系统强制**临界阻尼或过阻尼（`ζ ≥ 1`）**与贝塞尔控制点 `y ≤ 1`——快起、稳中、果断趋近、柔和收尾、零回弹。
-- **Zed 启发式全局丝滑光标** — `<GlobalCaretLayer />`（同时导出为 `<CaretLayer />`）在应用根节点单点挂载，以四角临界阻尼弹簧接管全部 `<input>`、`<textarea>` 与 `contenteditable` 编辑宿主；静止即停 rAF、Safari/WebKit 自动回退原生硬件光标，并提供 `data-caret="native"` 逃生口。
-- **37 色感知蜂窝色谱** — 基于 Racing Green（`H = 153°`）按色彩科学和谐派生，内置预计算 HSL、色相排序蜂窝表（`laperColorsSortedByHue`）与欧几里得感知选色工具。
-- **WebGL 特效与抖动图表** — 合成器与 WebGL 特效（`Dust` WebGL2 粒子化尘、`FractalDots` OffscreenCanvas Worker 分形点阵、`Aurora`、`Prism`、`PrismaticBurst`、`RainbowAurora`、`RippleWave`、`DotGrid`、`Waves`、`GeneratingOverlay`）以及基于 `dither-kit`（MIT）的 Canvas 抖动图表（`AreaChart`、`LineChart`、`BarChart`、`Sparkline`、`PieChart`、`RadarChart`）。
-- **完全开源且零业务耦合** — 全库使用 `lucide-react` 开源图标（零私有图标）、零外部 i18n 运行时依赖（统一经可选 `labels` prop 与清晰英文缺省值定制）、12 条独立 Tree-shakeable 子路径导出。
-
----
-
-## 安装
-
-```bash
-bun add laper-design
-# 或
-npm install laper-design
-# 或
-pnpm add laper-design
-```
-
-### 对等依赖（Peer Dependencies）
-
-`laper-design` 兼容 **React 18 与 19**（`react`、`react-dom`）及 **Tailwind CSS v4**。较重的可选依赖按子路径隔离，核心用户无需为其买单：
-
-| 可选依赖 | 消费子路径 / 组件 |
-| --- | --- |
-| `lucide-react` | `primitives`、`signature`、`ai` 中的含图标组件 |
-| `framer-motion` | `laper-design/motion` 消费方、`laper-design/ai`、`laper-design/charts`、`AnimatedList`、`BlurText`、`OrbitImages` |
-| `@tanstack/react-table` | `RecordsTable`（`laper-design/signature`） |
-| `overlayscrollbars` / `overlayscrollbars-react` | `ScrollArea` / `LaperScrollArea`（`laper-design/primitives`） |
-| `react-day-picker` | `Calendar`、`DatePicker`（`laper-design/primitives`） |
-| `slot-text` | `TextMorph`（`laper-design/signature`） |
-| `ogl` | `Aurora`、`Prism`、`PrismaticBurst`、`RainbowAurora`、`RippleWave`（`laper-design/effects`） |
-| `modern-screenshot` | `Dust` 粒子化尘（`laper-design/effects`） |
-| `d3-scale` / `d3-shape` | `laper-design/charts` |
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/React-18%20%C2%B7%2019-149eca?logo=react&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-v4-06b6d4?logo=tailwindcss&logoColor=white">
+  <img alt="Radix UI" src="https://img.shields.io/badge/Radix%20UI-primitives-161618?logo=radixui&logoColor=white">
+  <img alt="Framer Motion" src="https://img.shields.io/badge/Framer%20Motion-12-0055ff?logo=framer&logoColor=white">
+  <br>
+  <img alt="Bun" src="https://img.shields.io/badge/Bun-1.3-f9f1e1?logo=bun&logoColor=black">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white">
+  <img alt="WebGL" src="https://img.shields.io/badge/WebGL2%20%C2%B7%20OGL-effects-990000?logo=webgl&logoColor=white">
+  <img alt="Lucide" src="https://img.shields.io/badge/icons-Lucide-f56565?logo=lucide&logoColor=white">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1a4a35">
+</p>
 
 ---
+
+Laper Design 是一套独立、可 tree-shake 的 React 组件库。它诞生于一个协作式电影与编剧工作室。它用暖纸表面、紧凑的编辑排版、临界阻尼动效和 AI 原生流式原语，取代毛玻璃与弹跳式的 SaaS 默认风格。
+
+它以一个 npm 包发布，含 12 个子路径导出。你只导入用到的部分。
+
+<p align="center">
+  <img src=".github/assets/screenshots/overview-light.webp" alt="浅色纸张主题下的 Laper Design Playground 总览：NavRail、带主题强调色选择器的票据侧栏，以及主视觉卡片" width="100%">
+  <br>
+  <sub>浅色纸张主题下的 Playground。运行 <code>bun run dev</code> 即可在本地打开。</sub>
+</p>
+
+## 目录
+
+- [快速开始](#快速开始)
+- [截图](#截图)
+- [设计理念](#设计理念)
+- [包含内容](#包含内容)
+- [架构](#架构)
+- [技术栈](#技术栈)
+- [设计法则](#设计法则)
+- [本地开发](#本地开发)
+- [致谢与来源](#致谢与来源)
+- [常见问题](#常见问题)
+- [许可证](#许可证)
 
 ## 快速开始
 
-### 1. 引入设计系统样式
+```bash
+bun add laper-design framer-motion lucide-react
+# or: npm install laper-design framer-motion lucide-react
+```
 
-在应用根样式或入口文件中引入一次 `laper-design/styles`（自动聚合令牌、基础工具、动效基元与组件样式）：
+**1. 引入一次样式。**
 
 ```css
 /* app.css */
@@ -79,15 +78,9 @@ pnpm add laper-design
 @import "laper-design/styles";
 ```
 
-通过在 `<html>` 上切换 `.dark` 类名即可切换深浅模式：
+在 `<html>` 上切换 `.dark` 即可开启深色模式。
 
-```ts
-document.documentElement.classList.toggle("dark");
-```
-
-### 2. 挂载全局宿主层（可选，推荐）
-
-在应用根节点挂载一次 `<GlobalCaretLayer />` 与 `<GlobalTooltipLayer />`，即可开启全局丝滑光标物理与原生 `title` 属性的统一 Tooltip 替换：
+**2. 在根节点挂载一次全局层。**
 
 ```tsx
 import { GlobalCaretLayer } from "laper-design/caret";
@@ -104,230 +97,283 @@ export function App({ children }: { children: React.ReactNode }) {
 }
 ```
 
-### 3. 组合触感与 AI 原生组件
+**3. 组合使用。**
 
 ```tsx
 import { Button, Input } from "laper-design/primitives";
-import {
-  Keycap,
-  ReceiptBarcode,
-  ReceiptHeader,
-  ReceiptLine,
-  ReceiptPaper,
-  ReceiptSection,
-  ReceiptTear,
-} from "laper-design/signature";
+import { Keycap, ReceiptBarcode, ReceiptHeader, ReceiptLine, ReceiptPaper, ReceiptSection, ReceiptTear } from "laper-design/signature";
 import { ThinkingTrace } from "laper-design/ai";
 
 export function StudioPreview() {
   return (
     <div className="bg-window min-h-screen p-8 text-foreground">
       <ReceiptPaper className="mx-auto max-w-sm">
-        <ReceiptHeader title="SCENE 042" subtitle="内景 · 剪辑室 — 夜" />
+        <ReceiptHeader title="SCENE 042" subtitle="INT. STUDIO — NIGHT" />
         <ReceiptTear />
         <ReceiptSection>
-          <ReceiptLine label="状态" value={<Keycap color="#1a4a35">已定稿</Keycap>} />
-          <ReceiptLine label="镜次" value="03 / 05" />
+          <ReceiptLine label="Status" value={<Keycap color="#1a4a35">LOCKED</Keycap>} />
           <ReceiptBarcode seed="LPR-042-003" variant="inked" />
         </ReceiptSection>
       </ReceiptPaper>
 
       <div className="mx-auto mt-6 max-w-sm space-y-3">
-        <ThinkingTrace
-          streaming
-          activeLabel="正在评估场次节奏"
-          text="收紧转场前的对白留白与节拍密度..."
-        />
-
-        <Input placeholder="输入场次批注（已启用丝滑光标）..." />
-        <Button onClick={async () => { /* 返回 Promise 自动托管 loading 态 */ }}>
-          提交修订
-        </Button>
+        <ThinkingTrace streaming activeLabel="Evaluating scene pacing" text="Tightening dialogue rhythm..." />
+        <Input placeholder="Scene note (smooth caret active)..." />
+        <Button onClick={async () => { /* loading state is automatic */ }}>Commit Revision</Button>
       </div>
     </div>
   );
 }
 ```
 
----
+### 可选对等依赖
 
-## 子路径导出（Subpath Exports）
+每个可选对等依赖只被使用它的子路径需要。
 
-所有模块均支持清晰的 Tree-shakeable ESM + `.d.ts` 子路径导出：
-
-| 子路径 | 导出内容 |
+| 对等依赖 | 使用方 |
 | --- | --- |
-| `laper-design` | 主入口聚合导出，零命名冲突地重导出全部 10 个运行时子路径 |
-| `laper-design/styles` | 完整样式包（亦支持单独导入 `styles/tokens.css`、`styles/base.css`、`styles/animations.css`、`styles/components.css`） |
-| `laper-design/tokens` | `laperColors`（37 色感知色谱）、`laperColorsSortedByHue`、`LAPER_ORANGE`、HSL 与智能选色函数 |
-| `laper-design/motion` | `DUR`、`EASE`、`EASE_CSS`、`SPRING`、`TRANSITION`、`VARIANTS`、`SCALE`、`CARET`、`DUST`、`flyInVars` |
-| `laper-design/caret` | `GlobalCaretLayer`（`CaretLayer`）、`installCaret`、`CARET_ATTR`、`NATIVE_CARET`（Zed 风格四角弹簧光标） |
-| `laper-design/utils` | `cn`、`emphasize`、`isMacOs`/`isWebKit`/`isSafari`/`RENDER_CAPS`、`isDarkMode`/`subscribeDarkMode`、`isAppVisible`、`createFrameTask`/`useFrameTask` |
+| `lucide-react` | `primitives`、`signature`、`ai` 中的图标 |
+| `framer-motion` | `motion`、`ai`、`charts`、`AnimatedList` |
+| `@tanstack/react-table` | `RecordsTable` |
+| `overlayscrollbars` · `overlayscrollbars-react` | `ScrollArea` / `LaperScrollArea` |
+| `react-day-picker` | `Calendar`、`DatePicker` |
+| `slot-text` | `TextMorph` |
+| `ogl` | `Aurora`、`RippleWave` |
+| `modern-screenshot` | `Dust` 粒子消散 |
+| `d3-scale` · `d3-shape` | `charts` |
+
+## 截图
+
+<table>
+  <tr>
+    <td width="50%"><img src=".github/assets/screenshots/signature.webp" alt="签名 UI：小票纸通告单、带径向遮罩缺口的凸起票根，以及发布票据"><br><sub><b>签名 UI</b> · 径向遮罩小票、墨印条形码、发布票据</sub></td>
+    <td width="50%"><img src=".github/assets/screenshots/ai-dark.webp" alt="深色主题下的 AI 原语：带 PixelLoader 的流式 ThinkingTrace 与模糊尾迹 StreamText"><br><sub><b>AI 原语</b> · ThinkingTrace、PixelLoader、StreamText 模糊尾迹</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src=".github/assets/screenshots/primitives.webp" alt="基础原语：十一种 Button 变体、尺寸、异步 Promise 加载、圆形按钮与键盘按键"><br><sub><b>基础原语</b> · 11 种 Button 变体、Promise 加载、键帽</sub></td>
+    <td width="50%"><img src=".github/assets/screenshots/colors.webp" alt="37 色蜂窝色谱与实时 WCAG 2.1 对比度检查器"><br><sub><b>色谱</b> · 37 色相蜂窝、实时 WCAG 2.1 审查</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src=".github/assets/screenshots/charts.webp" alt="Dither-kit 面积图与柱状图，使用 Bayer 抖动填充"><br><sub><b>抖动图表</b> · Bayer 抖动 Canvas、主题令牌色板</sub></td>
+    <td width="50%"><img src=".github/assets/screenshots/effects.webp" alt="深色主题下的 WebGL 着色器剧场，背景为 Aurora"><br><sub><b>特效</b> · OGL Aurora 剧场、视口门控</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src=".github/assets/screenshots/overview-dark.webp" alt="深色黑曜石主题下的 Playground 总览"><br><sub><b>深色黑曜石主题</b> · 同一套令牌，一个 <code>.dark</code> 类</sub></td>
+    <td width="50%"><img src=".github/assets/screenshots/charts-dark.webp" alt="深色主题下的饼图与雷达抖动图表"><br><sub><b>极坐标图表</b> · 深色模式下的 PieChart、RadarChart</sub></td>
+  </tr>
+</table>
+
+## 设计理念
+
+多数组件库看起来像 SaaS 仪表盘。玻璃卡片叠在玻璃卡片上。弹簧过冲、来回晃动。AI 输出先是一个转圈，然后是一整面文字。
+
+Laper Design 把屏幕当作**暗场剧院里桌上的一张纸**。
+
+1. **层次来自纸，不来自模糊。** 三级暖色表面区分外壳、侧栏和工作区。重复卡片从不使用 `backdrop-filter`。
+2. **动效落定，从不弹跳。** 每个弹簧都是临界阻尼或过阻尼（`ζ ≥ 1`）。每条贝塞尔曲线都保持 `y ≤ 1`。起步快，收尾果断，没有晃动。
+3. **AI 的工作在流式输出时可见。** 推理、工具调用和 token 各有一个原语。用户能看到智能体在思考、调用和书写。
+4. **库只是库。** 没有路由，没有 API 客户端，没有状态仓库，没有 i18n 运行时，没有私有图标。字符串通过可选的 `labels` props 传入。
+
+## 包含内容
+
+| 子路径 | 你能得到什么 |
+| --- | --- |
+| `laper-design/styles` | Tailwind v4 `@theme` 令牌、明暗表面阶梯、squircle、`.laper-shimmer-band`、菜单与 tooltip 动效 |
+| `laper-design/tokens` | 37 色蜂窝色谱（`laperColors`）、对比度与选色辅助函数、Theme Accent Engine |
+| `laper-design/motion` | `DUR`、`EASE`、`EASE_CSS`、`SPRING`、`TRANSITION`、`VARIANTS`、`SCALE`、`CARET`、`DUST` |
+| `laper-design/caret` | `GlobalCaretLayer`：用于 input、textarea 和 `contenteditable` 的四角弹簧光标 |
+| `laper-design/utils` | `cn`、`RENDER_CAPS`、深色模式与可见性订阅、`createFrameTask` |
 | `laper-design/hooks` | `useAsyncSubmit`、`useResizableWidth`、`useScrollEdges`、`useDomSelectionRect` |
-| `laper-design/primitives` | Radix 增强表单、按钮、浮层菜单、Tooltip 与应用外壳原语 |
-| `laper-design/signature` | 拟物纸张与电影工艺组件（`Receipt*`、`Ticket`、`Keycap`、`WoolRope`、`CardEars`、`RecordsTable`、`CommandPalette` 等） |
-| `laper-design/ai` | Agent 与流式交互原语（`ThinkingTrace`、`ToolTrace`、`GlideMenu`、`StreamText`、`PixelLoader`、`CodeBlock`、`ShimmerText`） |
-| `laper-design/effects` | `GeneratingOverlay`、`BlurText`、`LiquidGlass`、`ShinyText`、`DotGrid`、`Waves`、`Aurora`、`Prism`、`PrismaticBurst`、`RainbowAurora`、`RippleWave`、`Dust`、`FractalDots` |
-| `laper-design/charts` | Canvas 抖动像素图表门面（`AreaChart`、`LineChart`、`BarChart`、`Sparkline`、`PieChart`、`RadarChart`、`ChartTooltip`、`CHART_MOTION`、`useDitherMotion`） |
+| `laper-design/primitives` | 基于 Radix 的按钮、输入框、菜单、tooltip、浮层、`NavRail`、`SoftPanel`、骨架屏 |
+| `laper-design/signature` | `Receipt*`、`Ticket`、`Keycap`、`WoolRope`、`CardEars`、`LetterPaper`、`A4PaperStack`、`RecordsTable`、`CommandPalette` |
+| `laper-design/ai` | `ThinkingTrace`、`ToolTrace`、`GlideMenu`、`StreamText`、`PixelLoader`、`CodeBlock`、`ShimmerText` |
+| `laper-design/effects` | `Aurora`、`RippleWave`、`LiquidGlass`、`DotGrid`、`HeroDotBackground`、`Dust`、`FractalDots` |
+| `laper-design/charts` | `AreaChart`、`LineChart`、`BarChart`、`Sparkline`、`PieChart`、`RadarChart`、`ChartTooltip` |
+| `laper-design` | 根入口，重新导出 10 个运行时子路径，零命名冲突 |
 
----
+<details>
+<summary><b>完整组件目录</b></summary>
 
-## 设计架构与工程铁律
+**Primitives** — `Button`（Promise 加载、`href`/`asChild`）、`CircleButton`、`IconButton`、`MediaActionButton`、`MediaActionBar`、`MenuRowButton`、`Input`、`Textarea`、`Label`、`RadioGroup`、`Select`、`DropdownSelect`、`Toggle`、`OptionRow`、`FormSection`、`FormField`、`NumberStepper`、`ChipsInput`、`Calendar`、`DatePicker`、`RenameInput`、`DropdownMenu`、`ContextMenu`、`Popover`、`Tooltip`/`Tip`、`GlobalTooltipLayer`、`AnchoredBubble`、`Alert`、`AlertModal`、`Toast`、`SoftPanel`、`NavRail`、`ResizeHandle`、`Card`、`Tabs`、`ScrollArea`、`ScrollEdgeFade`、`Separator`、`SegmentedControl`、`SegmentedPager`、`Avatar`、`Badge`、`Tag`、`CountBadge`、`Progress`、`CircularProgress`、`StatusDot`、`StatusIndicator`、`Loading`、`BeatLoading`、`Skeleton`、`Pagination`、`KeyboardHint`、`KeyboardKey`、`EmptyState`
 
-### 暖纸表面色阶与品牌主色
+**Signature** — `ReceiptPaper`、`ReceiptTear`、`ReceiptHeader`、`ReceiptSection`、`ReceiptLine`、`ReceiptSignedStub`、`ReceiptChangelogCard`、`ReceiptBarcode`（`flat`/`inked`/`meter`）、`Ticket`、`TicketTool`、`LetterPaper`、`A4PaperContainer`、`A4PaperStack`、`Keycap`、`CuteTag`、`WoolRope`、`WoolEyelet`、`CardEars`、`HoneycombColorPicker`、`AvatarGenerator`、`TextMorph`、`RecordsTable`、`RecordsFilterBar`、`GridTable`、`CommandPalette`、`TableOfContents`、`AnimatedList`、`EntityChip`、`Monogram`、`ValuePill`、`SelectionCapsule`
 
-Laper Design 依靠克制的暖纸明度阶梯区分空间层级，而非滥用阴影与大面积毛玻璃：
+**AI** — `ThinkingTrace`、`ToolTrace`、`GlideMenu`、`GlideMenuRow`、`StreamText`、`PixelLoader`（`drive`/`dots`/`orbit`/`equalizer`）、`CodeBlock`、`ShimmerText`
 
-| 语义令牌 | 角色 | Light（亮色） | Dark（暗色） |
+**Effects** — `Aurora`、`RippleWave`（OGL WebGL，SSR 安全，卸载时释放上下文）、`LiquidGlass`、`DotGrid`、`HeroDotBackground`、`Dust`（WebGL2 粒子消散：`DustStage`、`dissolve`、`dustAway` 等）、`FractalDots`（运行在 OffscreenCanvas Blob Worker 上的牛顿分形点阵）
+
+**Charts** — `AreaChart`、`LineChart`、`BarChart`、`Sparkline`、`PieChart`、`RadarChart`、`Area`、`Line`、`Bar`、`Pie`、`Radar`、`Grid`、`XAxis`、`YAxis`、`Legend`、`ChartTooltip`、`CHART_MOTION`、`useDitherMotion`
+
+</details>
+
+## 架构
+
+```
+                         your React 18 / 19 app
+                                   │
+            @import "laper-design/styles"   ·   import from subpaths
+                                   │
+   ┌───────────────────────────────┼────────────────────────────────┐
+   │                        laper-design                            │
+   │                                                                │
+   │   primitives    signature    ai    effects    charts           │  components
+   │        │            │        │        │          │             │
+   │        └────────────┴────┬───┴────────┴──────────┘             │
+   │                          ▼                                     │
+   │          caret     hooks     utils (createFrameTask)           │  runtime
+   │                          │                                     │
+   │                          ▼                                     │
+   │        tokens (37 colors)      motion (ζ ≥ 1)                  │  truth
+   │                          │                                     │
+   │                          ▼                                     │
+   │   styles: @theme tokens · paper ladder · squircles · shimmer   │  CSS
+   └────────────────────────────────────────────────────────────────┘
+          │                                  │
+          ▼                                  ▼
+   Radix UI · Framer Motion           OGL · d3 · vendored dither-kit
+```
+
+- **依赖向下指。** 组件依赖运行时辅助。运行时辅助依赖 tokens 和 motion。tokens 和 motion 不依赖任何东西。
+- **唯一的动效真相源。** `motion/` 保存全部时长、曲线和弹簧。CSS `@theme` 曲线逐值与之对应。
+- **唯一的帧循环。** Canvas 和 WebGL 表面都运行在 `createFrameTask` 上。隐藏的标签页或屏幕外的 canvas 不产生任何 `requestAnimationFrame` 调用。
+- **子路径是 tree-shake 边界。** 每个可选对等依赖只在需要它的子路径内导入。
+- **Playground 不是包。** `apps/playground` 是用于视觉检查的 Vite 应用。它的 `vendor/` 目录存放第三方演示，这些演示从不发布到 npm。
+
+## 技术栈
+
+| 层 | 技术 |
+| --- | --- |
+| 语言 | TypeScript 5.9，`strict` + `verbatimModuleSyntax` |
+| UI 运行时 | React 18 · 19（Playground 使用 React 19.3） |
+| 样式 | Tailwind CSS 4.3（`@theme`、`@custom-variant dark`），CSS `corner-shape: squircle` 并带 WebKit 回退 |
+| 无障碍原语 | Radix UI（dropdown、context menu、popover、select、tabs、tooltip、scroll area 等） |
+| 动效 | Framer Motion 12，临界阻尼弹簧，仅合成器的 CSS 关键帧 |
+| 图标 | Lucide React 0.562 |
+| WebGL | OGL 1.0（Aurora、RippleWave），原生 WebGL2（Dust），OffscreenCanvas Blob Worker（FractalDots） |
+| 图表 | 内置 dither-kit（Canvas 2D）、d3-scale 4、d3-shape 3 |
+| 表格 | TanStack Table 8.21 |
+| 构建 | tsup 8.5（ESM + `.d.ts`，CSS 打包） |
+| Playground | Vite 7.3、`@vitejs/plugin-react`、`@tailwindcss/vite` |
+| 工作区 | Bun 1.3 workspaces、`bun test` |
+| 质量 | ESLint 9 flat config（`--max-warnings=0`）、GitHub Actions CI |
+
+## 设计法则
+
+<details>
+<summary><b>表面阶梯与品牌锚点</b></summary>
+
+| 令牌 | 角色 | 亮色 | 暗色 |
 | --- | --- | --- | --- |
-| `--window` | 应用最底层外壳与导航轨 | `#f1f0ee` | `#0a0a09` |
-| `--ticket-face` | 侧栏票面底色 | `#faf9f8` | `#181716` |
-| `--panel` | 最亮工作区窗卡（`SoftPanel`） | `#fefdfc` | `#1a1918` |
-| `--card` / `--popover` | 卡片与弹出浮层 | `#fefdfc` | `#272625` |
-| `--foreground` | 主排版墨色 | `#0a0a09` | `#fbfaf9` |
-| `--muted-foreground` | 次要说明文字墨色 | `#72716f` | `#a2a19f` |
-| `--primary` | 品牌锚点（Racing Green） | `#1a4a35` | `#34b374` |
-| `--border` | 常规控件描边 | `#e6e5e3` | `#393837` |
-| `--destructive` | 危险 / 删除语义色 | `#e7000b` | `#ff6467` |
+| `--window` | 外层外壳与导航轨 | `#f1f0ee` | `#0a0a09` |
+| `--ticket-face` | 侧栏票面 | `#faf9f8` | `#181716` |
+| `--panel` | 工作区卡片 | `#fefdfc` | `#1a1918` |
+| `--card` / `--popover` | 卡片与菜单 | `#fefdfc` | `#272625` |
+| `--foreground` | 主墨色 | `#0a0a09` | `#fbfaf9` |
+| `--muted-foreground` | 次墨色 | `#72716f` | `#a2a19f` |
+| `--primary` | Racing Green | `#1a4a35` | `#34b374` |
+| `--border` | 控件描边 | `#e6e5e3` | `#393837` |
 
-### 紧凑编辑排版阶梯
+</details>
 
-高信息密度的创作工具需要精致而不局促的字号体系，全站 UI 文本严格落在本阶梯内：
+<details>
+<summary><b>紧凑的编辑字号阶梯</b></summary>
 
-| 令牌 | 尺寸 | 语义角色 |
+| 令牌 | 尺寸 | 角色 |
 | --- | --- | --- |
-| `--text-xs` | `10px`（`0.625rem`） | 标签、徽章、`kbd`、微说明 |
-| `--text-sm` | `12px`（`0.75rem`） | 次要文案、描述、弹出菜单项 |
-| `--text-base` | `13px`（`0.8125rem`） | 正文、按钮、可编辑表单字段、分区标题 |
-| `--text-lg` | `14px`（`0.875rem`） | 副标题、强调行头 |
-| `--text-xl` | `16px`（`1rem`） | 模态主标题、卡片名称、编辑正文基线 |
-| `--text-2xl` | `20px`（`1.25rem`） | 大区块标题 |
+| `--text-xs` | 10px | 说明文字、徽章、`kbd` |
+| `--text-sm` | 12px | 次要文案、菜单项 |
+| `--text-base` | 13px | 正文、按钮、输入框 |
+| `--text-lg` | 14px | 副标题 |
+| `--text-xl` | 16px | 模态框与卡片标题 |
+| `--text-2xl` | 20px | 分区标题 |
 
-### 零过冲禁回弹铁律（`ζ ≥ 1`）
+</details>
 
-`laper-design/motion` 的每一档曲线与弹簧均服从同一气质：**快起、稳中、果断趋近、柔和收尾、零回弹**。
+<details>
+<summary><b>零过冲动效（ζ ≥ 1）</b></summary>
 
-- 所有弹簧必须临界阻尼或过阻尼：$\zeta = \frac{\text{damping}}{2\sqrt{\text{stiffness} \cdot \text{mass}}} \ge 1$。
-- 所有贝塞尔曲线控制点满足 $y \le 1$。
-- CSS 侧变量（`--ease-settle`、`--ease-drawer`、`--ease-entrance`、`--ease-glide`、`--ease-snap`、`--ease-standard`、`--ease-arrive`）与 JS 侧 `EASE` / `EASE_CSS` 逐值同源。
+- 每个弹簧都满足 $\zeta = \frac{\text{damping}}{2\sqrt{\text{stiffness} \cdot \text{mass}}} \ge 1$。
+- 每个 cubic-bezier 控制点都满足 $y \le 1$。
+- CSS 曲线（`--ease-settle`、`--ease-drawer`、`--ease-entrance`、`--ease-glide`、`--ease-snap`、`--ease-standard`、`--ease-arrive`）与 JS 的 `EASE` / `EASE_CSS` 一一对应。
+- 指针跟随与拖拽跟随弹簧是仅有的、有文档记录的例外。
 
-### 单轨扫光铁律
+</details>
 
-全站环境加载流光统一走唯一合成器基元 `.laper-shimmer-band`（纯 `transform: translateX(-100%) → translateX(100%)` 匀速驱动）：
+<details>
+<summary><b>唯一的 shimmer 原语</b></summary>
+
+每个加载扫光都使用 `.laper-shimmer-band`（线性曲线上的 `transform: translateX`）。宿主负责 `position: relative`、`overflow: hidden` 和圆角。
 
 ```tsx
 <div className="relative overflow-hidden rounded-lg bg-muted px-3 py-1.5">
   <span className="laper-shimmer-band" aria-hidden="true" />
-  <span>加载中...</span>
+  <span>Loading...</span>
 </div>
 ```
 
-如需局部调整色相、亮度峰值或速度，在宿主上覆盖 `--shimmer-tint`、`--shimmer-peak`、`--shimmer-duration` 即可，严禁另写第二套 shimmer `@keyframes`。
+用 `--shimmer-tint`、`--shimmer-peak` 和 `--shimmer-duration` 调整它。不要再添加其他 shimmer `@keyframes`。
 
-### 全局光标逃生口
+</details>
 
-`<GlobalCaretLayer />` 默认接管聚焦中的文本输入框与 `contenteditable` 编辑区，且仅在 500ms 本人意图窗内触发拖尾（协作同步推走光标时瞬时落位，绝不拖影）。任意字段或子树可随时退回浏览器原生光标：
+<details>
+<summary><b>光标逃生口</b></summary>
+
+`<GlobalCaretLayer />` 会附着到获得焦点的 input、textarea 和 `contenteditable` 根节点。Safari 和 WebKit 保留原生光标。你可以让任意字段退出：
 
 ```tsx
-<Input nativeCaret placeholder="使用浏览器原生光标" />
-{/* 或在任意 DOM 子树声明 */}
+<Input nativeCaret placeholder="Native browser caret" />
 <div data-caret="native">...</div>
 ```
 
----
-
-## 组件总览
-
-<details>
-<summary><strong>基础原语</strong>（<code>laper-design/primitives</code>）</summary>
-
-- **按钮与操作**：`Button`（Promise 自动 loading，支持 `href`/`asChild`/多态链接）、`CircleButton`、`IconButton`、`MediaActionButton`、`MediaActionBar`、`MenuRowButton`
-- **表单与输入**：`Input`（`forceActive` / `nativeCaret`）、`Textarea`（`TextArea`）、`Label`、`RadioGroup`、`Select`、`DropdownSelect`、`Toggle`（`LaperToggle`）、`OptionRow`、`FormSection`、`FormField`、`TextAreaSection`、`NumberStepper`、`ChipsInput`、`Calendar`、`DatePicker`、`RenameInput`
-- **浮层与菜单**：`DropdownMenu`、`ContextMenu`、`Popover`、`Tooltip` / `Tip`（`default` 与 `ink` 双皮）、`GlobalTooltipLayer`、`SelectorMenuItem`、`AnchoredBubble`、`Alert`、`AlertModal`、`StandaloneAlertModal`、`Toast`、`ToastContainer`
-- **布局与外壳**：`SoftPanel`、`NavRail`（`NavRailGroup`、`NavRailButton`、`NavRailSlot`）、`ResizeHandle`、`AppleCard`、`Card`、`Container`、`Text`、`BaseRowLayout`（`RowHeader`、`RowTitle`、`RowMeta`、`RowContent`、`RowFooter`）、`PanelHeader`、`HeaderTitleWithCount`、`Tabs`、`ScrollArea`（`LaperScrollArea`）、`RadixScrollArea`、`ScrollEdgeFade`、`AutoScrollEdgeFades`、`Separator`、`Divider`、`SectionTitle`、`SegmentedControl`、`SegmentedPager`
-- **反馈、键位与展示**：`Avatar`、`Badge`、`Tag`、`TagGroup`、`CountBadge`、`Progress`、`CircularProgress`、`StatusDot`、`StatusIndicator`、`StatusGroup`、`Loading`、`LoadingBlock`、`InlineLoading`、`BeatLoading`、`AnimatedSpinner`、`Skeleton`、`SkeletonLine`、`SkeletonText`、`Pagination`、`KeyboardHint`、`KeyboardKey`、`EmptyState`
-
 </details>
-
-<details>
-<summary><strong>触感签名组件</strong>（<code>laper-design/signature</code>）</summary>
-
-- **纸张与票据**：`ReceiptPlate`、`ReceiptPaper`、`ReceiptTear`、`ReceiptHeader`、`ReceiptSpaced`、`ReceiptSection`、`ReceiptCaption`、`ReceiptFaint`、`ReceiptDashes`、`ReceiptDoubleRule`、`ReceiptLine`、`ReceiptTag`、`ReceiptSignature`、`ReceiptSignedStub`、`ReceiptChangelogCard`、`ReceiptBarcode`（`flat`/`inked`/`meter`）、`ReceiptFlourish`、`Ticket`、`TicketTool`、`LetterPaper`、`A4PaperContainer`、`A4PaperStack`、`A4BindingRail`
-- **拟物工艺**：`Keycap`、`CuteTag`、`WoolRope`、`WoolEyelet`、`CardEars`、`ElectricBorder`、`HoneycombColorPicker`、`AvatarGenerator`、`PortholeSlot`、`TextMorph`、`OrbitImages`
-- **数据与导航**：`RecordsTable`、`RecordsFilterBar`、`RecordsHighlight`、`RecordsTag`、`RecordsDot`、`GridTable`、`CommandPalette`、`CommandPaletteTrigger`、`HighlightedText`、`TableOfContents`、`useTableOfContentsActiveId`、`AnimatedList`、`AnimatedListItem`、`EntityChip`、`Monogram`、`ValuePill`、`SelectionCapsule`、`SelectionCapsuleButton`、`SelectionCapsuleDivider`
-
-</details>
-
-<details>
-<summary><strong>AI 原生交互原语</strong>（<code>laper-design/ai</code>）</summary>
-
-- `ThinkingTrace`（+ `useMeasuredHeight` / `useSmoothStreamText` / `useTraceDisclosure`）— 流式思考折叠块：推理时自动展开且 `ShimmerText` 扫光，落定后收起，手动切换后交由用户接管
-- `ToolTrace` — 工具调用轨迹组：运行在 `GlideMenu` 内，支持状态字形与多行摘要收折
-- `GlideMenu` 与 `GlideMenuRow` — 单层滑行高亮菜单容器，平滑跟随悬停与键盘焦点
-- `StreamText`（+ `useStreamReveal`）— 模糊尾流式揭字与常亮/闪烁双态光标
-- `PixelLoader`（+ `useElapsed` / `formatElapsed`）— 纯 CSS 像素微加载器（`drive` / `dots` / `orbit` / `equalizer`）
-- `CodeBlock`（+ `tokenizeLine` / `useCopyFeedback`）— 取色自设计令牌的轻量代码高亮块，含文件名/语言头、行号与复制反馈
-- `ShimmerText` — 面向 AI 活跃状态标签的行内文字扫光原语
-
-</details>
-
-<details>
-<summary><strong>视觉特效</strong>（<code>laper-design/effects</code>）</summary>
-
-- **CSS 与 2D Canvas**：`GeneratingOverlay`（四层 CSS 生成占位）、`BlurText`、`LiquidGlass`、`ShinyText`、`HeroDotBackground`、`DotGrid`、`Waves`
-- **WebGL（OGL）**：`Aurora`、`Prism`、`PrismaticBurst`、`RainbowAurora`、`RippleWave`（SSR 安全，WebGL 不可用时优雅降级并显式释放上下文）
-- **粒子化尘（`Dust`）**：`DustStage`、`Collapse`、`dissolve`、`useDustList`、`dustAway`、`dustAwayId`、`dustAwayIds`、`prepareDust`、`dustSupported`、`dustBatch`
-- **牛顿分形点阵（`FractalDots`）**：`FractalDots`、`createFractalDotsEngine`（内联 Blob Worker + `OffscreenCanvas` 离屏渲染，受限环境下自动回退主线程）
-
-</details>
-
-<details>
-<summary><strong>抖动图表</strong>（<code>laper-design/charts</code>）</summary>
-
-- **直角坐标系**：`AreaChart`、`LineChart`、`BarChart`、`Sparkline`、`Area`、`Line`、`Bar`、`Dot`、`ActiveDot`、`Grid`、`XAxis`、`YAxis`、`Legend`、`ChartTooltip`
-- **极坐标系**：`PieChart`、`RadarChart`、`Pie`、`Radar`、`RadarFrame`
-- **动效与色盘**：`CHART_MOTION`、`useDitherMotion`、`PALETTE`、`COLOR_NAMES`、`isDitherColor`、`seedOfColor`、`clearPaletteCache`、`rgb`（消费 `--laper-dither-*` RGB 通道令牌）
-
-</details>
-
----
 
 ## 本地开发
 
 ```bash
-# 安装工作区依赖
-bun install
-
-# 先构建组件库产物（为 Playground 生成 dist/ 类型声明与样式）
-bun run build:pkg
-
-# 启动交互式 Playground
-bun run dev
-
-# 类型检查、代码检查、测试与全量构建
-bun run typecheck
-bun run lint
-bun run test
-bun run build
+bun install          # 安装工作区依赖
+bun run build:pkg    # 构建包（Playground 读取 dist/）
+bun run dev          # Playground 位于 http://localhost:5178
+bun run typecheck    # 包 + Playground
+bun run lint         # ESLint，零警告
+bun run test         # bun 单元测试
+bun run build        # 包 + Playground 打包
 ```
 
-贡献规范、设计系统铁律与 PR 检查清单请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md)。AI 协作者请先阅读分形架构宪法 [AGENTS.md](./AGENTS.md)。
+提交 pull request 前，请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)。AI 智能体请先阅读 [AGENTS.md](./AGENTS.md)。
 
----
+## 致谢与来源
 
-## 致谢与第三方开源归属
+Laper Design 建立在开源工作之上。[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 列出每个来源、作者和许可证。
 
-- [Radix UI](https://www.radix-ui.com/) — 无障碍无头原语基石
-- [Tailwind CSS v4](https://tailwindcss.com/) — CSS 优先的 `@theme` 令牌架构
-- [Lucide](https://lucide.dev/) — 全库统一的开源图标家族（零私有图标）
-- [Framer Motion](https://www.framer.com/motion/) — 弹簧与布局编排引擎
-- [Zed](https://zed.dev/) 与 [vscode-neovide-cursor](https://github.com/drcika/vscode-neovide-cursor)（MIT）— 四角临界阻尼弹簧光标物理模型
-- [Boring-Software-Inc/dither-kit](https://github.com/Boring-Software-Inc/dither-kit)（MIT，固定提交 `5ac0029b2fa793ba8312084b4baf85830dff88f4`，详见 [VENDOR.md](./packages/laper-design/src/charts/dither-kit/VENDOR.md)）— Canvas 抖动图表引擎
-- [TanStack Table](https://tanstack.com/table) — 无头表格状态引擎
-- [OGL](https://github.com/oframe/ogl) — 轻量 WebGL 特效驱动
+**随 npm 包发布**
 
----
+- **Charts** — [dither-kit](https://github.com/Boring-Software-Inc/dither-kit)，作者 Boring Software Inc.（MIT），内置于提交 `5ac0029`。文档见 [tripwire.sh/dither-kit](https://tripwire.sh/dither-kit)。参见 [VENDOR.md](./packages/laper-design/src/charts/dither-kit/VENDOR.md)。
+- **Caret physics** — [vscode-neovide-cursor](https://github.com/LengineerC/vscode-neovide-cursor)，作者 LengineerC（MIT），即 [Zed](https://zed.dev) 光标动画所采用的方案。
+- **Aurora noise** — [webgl-noise](https://github.com/ashima/webgl-noise)，作者 Ian McEwan，Ashima Arts（MIT）。
+
+**仅限 Playground 的演示（不在 npm 包中）**
+
+- **React Bits** — [reactbits.dev](https://reactbits.dev)，作者 David Haz：Blur Text、Shiny Text、Waves、Electric Border、Prismatic Burst。React Bits 使用 **MIT + Commons Clause**，该许可禁止在 bundle 中再分发其组件。Playground 在 `apps/playground/src/vendor/react-bits/` 中保留带署名的副本。`laper-design` 包不导出它们。请从 [reactbits.dev](https://reactbits.dev) 获取。
+
+**构建于** [Radix UI](https://www.radix-ui.com/) · [Tailwind CSS](https://tailwindcss.com/) · [Framer Motion](https://motion.dev/) · [Lucide](https://lucide.dev/) · [OGL](https://github.com/oframe/ogl) · [TanStack Table](https://tanstack.com/table) · [d3](https://d3js.org/)
+
+## 常见问题
+
+**我需要安装全部可选对等依赖吗？**
+不需要。只安装你所导入子路径对应的对等依赖。大多数表单只需 `laper-design/primitives` 加 `lucide-react`。
+
+**它支持 React 18 吗？**
+支持。包同时支持 React 18 和 19。图表使用 `useContext` + `.Provider`，以兼容 React 18。
+
+**`BlurText`、`ShinyText`、`Waves`、`ElectricBorder` 和 `PrismaticBurst` 在哪里？**
+它们是 React Bits 组件，许可为 MIT + Commons Clause。本包不能再分发它们，所以它们只存在于 Playground 中。请从 [reactbits.dev](https://reactbits.dev) 安装。
+
+**它能在 Safari 上运行吗？**
+能。Safari 和 WebKit 使用原生光标，对重度模糊和棱镜图层使用扁平回退，并对 squircle 使用回退方案。
+
+**我能重新设置主题吗？**
+能。从 `laper-design/tokens` 调用 `applyThemeAccent(hex)`。它会派生符合 WCAG 的亮色与暗色强调色，并实时重绘图表、光标和按钮。
 
 ## 许可证
 
-[MIT](./LICENSE) © 2026 Laper / PureFantasyZhao
+[MIT](./LICENSE) © 2026 Laper / PureFantasyZhao。第三方代码保留各自的许可证；参见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。

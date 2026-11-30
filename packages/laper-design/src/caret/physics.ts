@@ -5,6 +5,8 @@
  *
  * Adapted from Zed's `crates/editor/src/cursor_animation.rs`, originally derived from
  * vscode-neovide-cursor (Copyright (c) 2025 LengineerC, MIT License).
+ * [SOURCE]: https://github.com/LengineerC/vscode-neovide-cursor (MIT). Zed's editor crate is
+ *           GPL-3.0-or-later: never copy Zed-only code into this file.
  *
  * [PROTOCOL]: Update this header on change.
  */

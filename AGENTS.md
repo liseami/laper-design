@@ -33,7 +33,10 @@ packages/laper-design/  - Publishable npm library (`laper-design`) with 12 tree-
   src/charts/           - Canvas dither chart facades (cartesian & polar, ChartTooltip) wrapping vendored dither-kit (MIT, see charts/dither-kit/VENDOR.md)
   src/__tests__/        - Bun unit test suites for tokens, motion invariants, utils, and caret physics
 apps/playground/        - Standalone Vite + React 19 interactive showcase & visual verification workspace
-.github/                - CI workflow (`workflows/ci.yml`), issue forms (`ISSUE_TEMPLATE/`), and PR template
+  src/vendor/react-bits/ - Playground-only React Bits demos (MIT + Commons Clause); never imported by packages/
+  src/credits.ts        - SourceCredit registry rendered by Specimen `credits`
+.github/                - CI workflow (`workflows/ci.yml`), issue forms (`ISSUE_TEMPLATE/`), PR template, and README assets (`assets/logo.svg`, `assets/screenshots/*.webp`)
+THIRD_PARTY_NOTICES.md  - Every third-party source, author, license, and whether npm ships it
 </directory>
 ```
 
@@ -67,7 +70,7 @@ apps/playground/        - Standalone Vite + React 19 interactive showcase & visu
 5. **No Checkbox Visuals in Selection Rows** — Option selection lists use `OptionRow` (dot selection grammar), not raw checkboxes.
 6. **Single Fast Refresh Boundary** — Component `.tsx` files export components only. Move pure class maps, variant dictionaries, and style constants into sibling `*-styles.ts` / `*-variants.ts` files.
 7. **Global Caret & FrameLoop Discipline** — Mount `GlobalCaretLayer` once at the application root. Safari/WebKit short-circuits to native hardware carets; `data-caret="native"` and `nativeCaret` opt individual inputs out cleanly. Canvas/WebGL loops use `createFrameTask` (`utils/frameLoop.ts`) so hidden or idle surfaces sleep with zero rAF burn.
-8. **Zero Private Artifacts & Third-Party Attribution** — Never embed internal domains, private CDN URLs, product backend contracts, or proprietary brand/icon assets. Preserve MIT attribution headers for vendored or adapted algorithms (`charts/dither-kit/VENDOR.md` for `Boring-Software-Inc/dither-kit`; `caret/physics.ts` for Zed / `vscode-neovide-cursor`).
+8. **Zero Private Artifacts & Third-Party Attribution** — Never embed internal domains, private CDN URLs, product backend contracts, or proprietary brand/icon assets. Every vendored or adapted file carries a `[SOURCE]` header line and a row in `THIRD_PARTY_NOTICES.md` (`charts/dither-kit/VENDOR.md` for `Boring-Software-Inc/dither-kit`; `caret/physics.ts` for `LengineerC/vscode-neovide-cursor`; `effects/Aurora.tsx` for `ashima/webgl-noise`). Only MIT-compatible code ships in `packages/laper-design`. Code under non-redistributable terms (React Bits: MIT + Commons Clause) or GPL stays out of the package; React Bits demos live in `apps/playground/src/vendor/react-bits/`.
 
 ---
 

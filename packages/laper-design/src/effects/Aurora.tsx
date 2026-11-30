@@ -2,6 +2,7 @@
  * [INPUT]: ogl (Renderer, Program, Mesh, Color, Triangle) · react hooks
  * [OUTPUT]: Aurora OGL WebGL two-tone aurora background + AuroraProps (graceful WebGL degradation)
  * [POS]: packages/laper-design/src/effects/Aurora.tsx
+ * [SOURCE]: 2D simplex noise from ashima/webgl-noise by Ian McEwan, Ashima Arts (MIT) — https://github.com/ashima/webgl-noise
  * [PROTOCOL]: Update this header on change.
  */
 
