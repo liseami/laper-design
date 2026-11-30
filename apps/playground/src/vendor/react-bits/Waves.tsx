@@ -1,7 +1,9 @@
 /**
  * [INPUT]: react (useRef, useEffect, memo, CSSProperties) · self-contained 2D Perlin noise
  * [OUTPUT]: Waves interactive Canvas 2D wave-field background + WavesProps
- * [POS]: packages/laper-design/src/effects/Waves.tsx
+ * [POS]: apps/playground/src/vendor/react-bits/Waves.tsx — playground-only demo, excluded from the laper-design npm package
+ * [SOURCE]: adapted from React Bits "Waves" by David Haz — https://reactbits.dev/backgrounds/waves
+ *           License: MIT + Commons Clause (see ./NOTICE.md). Never re-export from laper-design.
  * [PROTOCOL]: Update this header on change.
  */
 

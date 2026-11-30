@@ -20,17 +20,7 @@ import {
   YAxis,
   type DitherVariant,
 } from 'laper-design/charts';
-import {
-  Aurora,
-  BlurText,
-  DotGrid,
-  GeneratingOverlay,
-  HeroDotBackground,
-  LiquidGlass,
-  PrismaticBurst,
-  ShinyText,
-  Waves,
-} from 'laper-design/effects';
+import { Aurora, DotGrid, HeroDotBackground, LiquidGlass } from 'laper-design/effects';
 import { Button, SegmentedControl } from 'laper-design/primitives';
 import {
   DEFAULT_THEME_ACCENT_HEX,
@@ -38,6 +28,8 @@ import {
   normalizeHexColor,
 } from 'laper-design/tokens';
 import { SectionHeader, Specimen } from '../components/Specimen';
+import { DITHER_KIT_CREDIT, reactBitsCredit } from '../credits';
+import { BlurText, PrismaticBurst, ShinyText, Waves } from '../vendor/react-bits';
 
 /* ═══════════════════════════════════════════════════════════════════════════
  * Production Telemetry & Visual Showcase Data
@@ -79,18 +71,6 @@ const PACING_RADAR = [
 
 const SPARK_SERIES = [14, 19, 17, 25, 31, 28, 39, 44, 42, 53, 61, 68];
 
-const GEN_COLOR_PRESETS = [
-  { id: 'cobalt', label: 'Cobalt', hex: '#1565C0' },
-  { id: 'amber', label: 'Amber', hex: '#E65100' },
-  { id: 'plum', label: 'Plum', hex: '#7B1FA2' },
-] as const;
-
-const ASPECT_CLASSES = {
-  '16:9': 'aspect-video',
-  '4:3': 'aspect-[4/3]',
-  '1:1': 'aspect-square max-h-56 mx-auto',
-} as const;
-
 type ShaderMode = 'aurora' | 'prismatic' | 'waves' | 'off';
 
 function detectWebGL(): boolean {
@@ -103,7 +83,20 @@ function detectWebGL(): boolean {
   }
 }
 
-const SHADER_CODE = `import { Aurora, PrismaticBurst, Waves } from 'laper-design/effects';
+const SHADER_CREDITS = [
+  reactBitsCredit('Prismatic Burst', 'backgrounds/prismatic-burst'),
+  reactBitsCredit('Waves', 'backgrounds/waves'),
+] as const;
+
+const TEXT_EFFECT_CREDITS = [
+  reactBitsCredit('Blur Text', 'text-animations/blur-text'),
+  reactBitsCredit('Shiny Text', 'text-animations/shiny-text'),
+] as const;
+
+const CHART_CREDITS = [DITHER_KIT_CREDIT] as const;
+
+const SHADER_CODE = `import { Aurora } from 'laper-design/effects';
+// PrismaticBurst & Waves are React Bits demos (playground-only, not in the npm package)
 
 <div className="relative h-72 overflow-hidden rounded-xl bg-[#090b0a]">
   <Aurora color1="#1a4a35" color2="#34b374" intensity={1.15} isActive />
@@ -112,9 +105,9 @@ const SHADER_CODE = `import { Aurora, PrismaticBurst, Waves } from 'laper-design
   </div>
 </div>`;
 
-const CSS_CANVAS_CODE = `import { GeneratingOverlay, BlurText, ShinyText, LiquidGlass, DotGrid, HeroDotBackground } from 'laper-design/effects';
+const CSS_CANVAS_CODE = `import { LiquidGlass, DotGrid, HeroDotBackground } from 'laper-design/effects';
+// BlurText & ShinyText are React Bits demos (playground-only, not in the npm package)
 
-<GeneratingOverlay color="#1a4a35" />
 <BlurText text="Every scene begins with a single sheet of warm paper." animateBy="words" />
 <LiquidGlass blurAmount={14} opacity={0.55}>
   <ShinyText text="DIRECTOR'S CUT · DOLBY ATMOS MASTER" />
@@ -176,17 +169,6 @@ export function EffectsChartsSection({
   const webglAvailable = useMemo(() => detectWebGL(), []);
 
   // 02 CSS & Canvas Effects
-  const [genColorId, setGenColorId] = useState<'primary' | 'cobalt' | 'amber' | 'plum'>('primary');
-  const genColors = useMemo(
-    () => [
-      { id: 'primary' as const, label: 'Theme Primary', hex: accentPalette.light.primary },
-      ...GEN_COLOR_PRESETS,
-    ],
-    [accentPalette.light.primary],
-  );
-  const genColor =
-    genColors.find((c) => c.id === genColorId)?.hex ?? accentPalette.light.primary;
-  const [genAspect, setGenAspect] = useState<keyof typeof ASPECT_CLASSES>('16:9');
   const [blurKey, setBlurKey] = useState(0);
   const [dotProximity, setDotProximity] = useState(140);
 
@@ -201,7 +183,7 @@ export function EffectsChartsSection({
       <SectionHeader
         eyebrow="08 · EFFECTS & DATA"
         title="Effects & Dither Charts"
-        description="Viewport-gated OGL WebGL shaders, pure-CSS AI generation overlays, proximity dot canvases, and Bayer-dithered Canvas charts wired to Laper's light/dark RGB tokens."
+        description="Viewport-gated OGL WebGL shaders, proximity dot canvases, and Bayer-dithered Canvas charts wired to Laper's light/dark RGB tokens."
         importPath="laper-design/effects · laper-design/charts"
         stats={[
           { label: 'Live Shaders', value: '3 Modes' },
@@ -219,6 +201,7 @@ export function EffectsChartsSection({
         importPath="laper-design/effects"
         surface="dark-theater"
         code={SHADER_CODE}
+        credits={SHADER_CREDITS}
         controls={
           <SegmentedControl
             value={shaderMode}
@@ -312,69 +295,15 @@ export function EffectsChartsSection({
         id="effects-css-canvas"
         index="02"
         title="CSS & Canvas Effects"
-        subtitle="Infinite-instance pure-CSS GeneratingOverlay, BlurText word reveals, ShinyText + LiquidGlass, interactive DotGrid proximity canvas, and HeroDotBackground."
+        subtitle="BlurText word reveals, ShinyText + LiquidGlass, interactive DotGrid proximity canvas, and HeroDotBackground."
         importPath="laper-design/effects"
         surface="panel"
         code={CSS_CANVAS_CODE}
+        credits={TEXT_EFFECT_CREDITS}
       >
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* 1. GeneratingOverlay with 4-color + aspect-ratio switcher */}
-          <div className="space-y-3 rounded-xl border border-hairline bg-background p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-foreground">GeneratingOverlay</span>
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1.5">
-                  {genColors.map((c) => (
-                    <button
-                      key={c.id}
-                      type="button"
-                      onClick={() => setGenColorId(c.id)}
-                      title={c.label}
-                      aria-label={`Set overlay color ${c.label}`}
-                      className={`size-4 rounded-full transition-transform hover:scale-110 ${
-                        genColorId === c.id
-                          ? 'scale-110 ring-2 ring-foreground ring-offset-1 ring-offset-background'
-                          : 'ring-1 ring-black/20'
-                      }`}
-                      style={{ backgroundColor: c.hex }}
-                    />
-                  ))}
-                </div>
-                <div className="flex items-center gap-1">
-                  {(['16:9', '4:3', '1:1'] as const).map((ratio) => (
-                    <button
-                      key={ratio}
-                      type="button"
-                      onClick={() => setGenAspect(ratio)}
-                      className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] transition-colors ${
-                        genAspect === ratio
-                          ? 'bg-primary text-primary-foreground'
-                          : 'border border-hairline bg-panel text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      {ratio}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="flex min-h-[212px] items-center justify-center rounded-xl border border-hairline bg-window p-3">
-              <div
-                className={`relative w-full overflow-hidden rounded-xl border border-hairline transition-all duration-300 ${ASPECT_CLASSES[genAspect]}`}
-              >
-                <GeneratingOverlay color={genColor} />
-                <div className="relative z-20 flex h-full items-end justify-between p-3">
-                  <span className="rounded-lg border border-hairline bg-panel/90 px-2.5 py-1 font-mono text-[11px] text-foreground backdrop-blur-sm">
-                    Rendering keyframe · {genAspect} · {genColor}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* 2. BlurText + ShinyText & LiquidGlass */}
-          <div className="flex flex-col justify-between gap-4 rounded-xl border border-hairline bg-background p-4">
+          {/* 1. BlurText + ShinyText & LiquidGlass */}
+          <div className="flex flex-col justify-between gap-4 rounded-xl border border-hairline bg-background p-4 lg:col-span-2">
             {/* BlurText */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
@@ -432,7 +361,7 @@ export function EffectsChartsSection({
             </div>
           </div>
 
-          {/* 3. DotGrid Interactive Proximity Canvas */}
+          {/* 2. DotGrid Interactive Proximity Canvas */}
           <div className="space-y-3 rounded-xl border border-hairline bg-background p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-foreground">DotGrid Proximity Canvas</span>
@@ -460,7 +389,7 @@ export function EffectsChartsSection({
             </div>
           </div>
 
-          {/* 4. HeroDotBackground */}
+          {/* 3. HeroDotBackground */}
           <div className="space-y-3 rounded-xl border border-hairline bg-background p-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-foreground">HeroDotBackground</span>
@@ -493,6 +422,7 @@ export function EffectsChartsSection({
         importPath="laper-design/charts"
         surface="panel"
         code={CARTESIAN_CODE}
+        credits={CHART_CREDITS}
         controls={
           <div className="flex flex-wrap items-center gap-2">
             <SegmentedControl
@@ -619,6 +549,7 @@ export function EffectsChartsSection({
         importPath="laper-design/charts"
         surface="panel"
         code={POLAR_CODE}
+        credits={CHART_CREDITS}
       >
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="rounded-xl border border-hairline bg-background p-5">

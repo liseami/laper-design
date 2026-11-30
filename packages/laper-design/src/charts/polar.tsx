@@ -2,6 +2,7 @@
  * [INPUT]: ./dither-kit/* polar engine · ./use-dither-motion · ./cartesian (ChartLabels)
  * [OUTPUT]: PieChart · RadarChart · Pie · Radar · RadarFrame · Legend · ChartTooltip
  * [POS]: packages/laper-design/src/charts/polar.tsx — decoupled polar chart facade with optional labels prop
+ * [SOURCE]: facade over vendored Boring-Software-Inc/dither-kit (MIT) — see ./dither-kit/VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

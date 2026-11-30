@@ -2,6 +2,7 @@
  * [INPUT]: d3-scale (scaleBand, scaleLinear, scalePoint) · d3-shape (stack, stackOffsetExpand)
  * [OUTPUT]: StackType · ChartDataRow · SeriesBand · computeBands · buildXScale · buildBandScale · indexAtBand · buildYScale · nearestIndex
  * [POS]: packages/laper-design/src/charts/dither-kit/scales.ts — pure cartesian geometry helpers
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

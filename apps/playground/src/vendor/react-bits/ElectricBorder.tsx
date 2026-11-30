@@ -1,13 +1,15 @@
 /**
- * [INPUT]: React hooks, isAppVisible / subscribeAppVisibility / RENDER_CAPS from ../../utils
+ * [INPUT]: React hooks, isAppVisible / subscribeAppVisibility / RENDER_CAPS from laper-design/utils
  * [OUTPUT]: ElectricBorder animated SVG turbulence & glow selection frame (with CSS fallback on WebKit) and ElectricBorderProps
- * [POS]: packages/laper-design/src/signature/ElectricBorder/index.tsx
+ * [POS]: apps/playground/src/vendor/react-bits/ElectricBorder.tsx — playground-only demo, excluded from the laper-design npm package
+ * [SOURCE]: adapted from React Bits "Electric Border" by David Haz — https://reactbits.dev/animations/electric-border
+ *           License: MIT + Commons Clause (see ./NOTICE.md). Never re-export from laper-design.
  * [PROTOCOL]: Update this header on change.
  */
 
 import type React from 'react';
 import { useCallback, useEffect, useId, useLayoutEffect, useRef } from 'react';
-import { isAppVisible, RENDER_CAPS, subscribeAppVisibility } from '../../utils';
+import { isAppVisible, RENDER_CAPS, subscribeAppVisibility } from 'laper-design/utils';
 
 function hexToRgba(hex: string | undefined, alpha = 1): string {
   if (!hex) return `rgba(0,0,0,${alpha})`;

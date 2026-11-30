@@ -2,6 +2,7 @@
  * [INPUT]: react · ./chart-context · ./dither-paint · ./lib · ./series-context
  * [OUTPUT]: Area · Line · AreaProps · LineProps
  * [POS]: packages/laper-design/src/charts/dither-kit/area.tsx — continuous series declarations
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

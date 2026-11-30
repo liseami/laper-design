@@ -222,8 +222,7 @@ html[data-engine="webkit"] .thinking-trace-edge {
 }
 
 html[data-engine="webkit"] .laper-selection-capsule__bloom,
-html[data-engine="webkit"] .laper-selection-capsule__ring,
-html[data-engine="webkit"] .gen-overlay__flash {
+html[data-engine="webkit"] .laper-selection-capsule__ring {
   display: none;
 }
 

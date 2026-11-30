@@ -2,6 +2,7 @@
  * [INPUT]: ./chart-context · ./palette · ./series-context
  * [OUTPUT]: Dot · ActiveDot · DotProps · ActiveDotProps · DotVariant
  * [POS]: packages/laper-design/src/charts/dither-kit/dot.tsx — foreground SVG point markers
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

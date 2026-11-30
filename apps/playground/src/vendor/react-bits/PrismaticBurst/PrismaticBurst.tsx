@@ -1,13 +1,15 @@
 /**
- * [INPUT]: ogl (Renderer, Program, Mesh, Triangle, Texture) · react · ../../utils (createFrameTask) · ./shaders · ./utils
+ * [INPUT]: ogl (Renderer, Program, Mesh, Triangle, Texture) · react · laper-design/utils (createFrameTask) · ./shaders · ./utils
  * [OUTPUT]: PrismaticBurst WebGL prismatic ray burst component + PrismaticBurstProps
- * [POS]: packages/laper-design/src/effects/PrismaticBurst/PrismaticBurst.tsx
+ * [POS]: apps/playground/src/vendor/react-bits/PrismaticBurst/PrismaticBurst.tsx — playground-only demo, excluded from the laper-design npm package
+ * [SOURCE]: adapted from React Bits "Prismatic Burst" by David Haz — https://reactbits.dev/backgrounds/prismatic-burst
+ *           License: MIT + Commons Clause (see ./NOTICE.md). Never re-export from laper-design.
  * [PROTOCOL]: Update this header on change.
  */
 
 import { Mesh, Program, Renderer, Texture, Triangle } from 'ogl';
 import { memo, useEffect, useRef } from 'react';
-import { createFrameTask } from '../../utils';
+import { createFrameTask } from 'laper-design/utils';
 import { fragmentShaderHigh, fragmentShaderNormal, vertexShader } from './shaders';
 import { hexToRgb01, toPx } from './utils';
 

@@ -2,6 +2,7 @@
  * [INPUT]: react · ../../utils (createFrameTask) · ./dither-paint · ./palette · ./polar · ./polar-context
  * [OUTPUT]: PieCanvas — dithered pie/donut canvas renderer with clockwise sweep, hover bulge, and bloom
  * [POS]: packages/laper-design/src/charts/dither-kit/pie-canvas.tsx
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

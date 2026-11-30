@@ -2,6 +2,7 @@
  * [INPUT]: react · ./chart-context · ./common-context · ./dither-paint · ./palette · ./polar · ./scales · ./use-chart-dimensions
  * [OUTPUT]: PolarChartType · PolarContextValue · PolarChartContext · usePolarChart · usePolarPart · usePolarController
  * [POS]: packages/laper-design/src/charts/dither-kit/polar-context.tsx — polar chart state controller
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

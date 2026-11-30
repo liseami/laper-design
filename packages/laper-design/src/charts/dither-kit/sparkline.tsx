@@ -2,6 +2,7 @@
  * [INPUT]: react · ./area · ./area-chart · ./dither-paint · ./palette
  * [OUTPUT]: Sparkline · SparklineProps
  * [POS]: packages/laper-design/src/charts/dither-kit/sparkline.tsx — decorative miniature trend chart
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

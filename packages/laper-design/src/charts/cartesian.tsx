@@ -2,6 +2,7 @@
  * [INPUT]: ./dither-kit/* cartesian engine · ./use-dither-motion
  * [OUTPUT]: AreaChart · LineChart · BarChart · Sparkline · Area · Line · Bar · ActiveDot · Dot · Grid · Legend · ChartTooltip · XAxis · YAxis · ChartLabels
  * [POS]: packages/laper-design/src/charts/cartesian.tsx — decoupled cartesian chart facade with optional labels prop
+ * [SOURCE]: facade over vendored Boring-Software-Inc/dither-kit (MIT) — see ./dither-kit/VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

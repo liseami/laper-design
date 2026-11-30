@@ -1,7 +1,9 @@
 /**
  * [INPUT]: Pure helpers (zero external deps)
  * [OUTPUT]: hexToRgb01 (hex -> normalized [r, g, b]) · toPx (numeric/px offset parser)
- * [POS]: packages/laper-design/src/effects/PrismaticBurst/utils.ts
+ * [POS]: apps/playground/src/vendor/react-bits/PrismaticBurst/utils.ts — playground-only demo, excluded from the laper-design npm package
+ * [SOURCE]: adapted from React Bits "Prismatic Burst" by David Haz — https://reactbits.dev/backgrounds/prismatic-burst
+ *           License: MIT + Commons Clause (see ./NOTICE.md). Never re-export from laper-design.
  * [PROTOCOL]: Update this header on change.
  */
 

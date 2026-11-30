@@ -95,7 +95,7 @@ const SUBPATHS: ReadonlyArray<{
   { path: 'laper-design/primitives', role: 'Radix-backed inputs, menus, buttons, toggles, tooltips, alerts & shell chrome', target: 'primitives' },
   { path: 'laper-design/signature', role: 'Receipt, Ticket, Keycap, WoolRope, CardEars, LetterPaper & RecordsTable', target: 'signature' },
   { path: 'laper-design/ai', role: 'ThinkingTrace, ToolTrace, GlideMenu, StreamText, PixelLoader & CodeBlock', target: 'ai' },
-  { path: 'laper-design/effects', role: 'GeneratingOverlay, BlurText, LiquidGlass, Waves, Aurora & PrismaticBurst', target: 'effects-charts' },
+  { path: 'laper-design/effects', role: 'Aurora, RippleWave, LiquidGlass, DotGrid, Dust & FractalDots', target: 'effects-charts' },
   { path: 'laper-design/charts', role: 'Bayer-dithered Canvas Cartesian & Polar charts synced to theme RGB tokens', target: 'effects-charts' },
 ];
 

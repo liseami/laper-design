@@ -2,6 +2,7 @@
  * [INPUT]: CSS custom properties --laper-dither-*-{fill,line,star} · ../../utils/darkMode (subscribeDarkMode, SSR-safe) · window laper-theme-accent-change event
  * [OUTPUT]: DitherColor · DitherSeed · PALETTE · isDitherColor · seedOfColor · clearPaletteCache · getPaletteVersion · subscribePaletteChange · rgb
  * [POS]: packages/laper-design/src/charts/dither-kit/palette.ts — single color boundary for canvas renderers with automatic dark-mode & theme-accent invalidation
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

@@ -4,7 +4,9 @@
 - Registry item: `Boring-Software-Inc/dither-kit/dither-kit`
 - Pinned source commit: `5ac0029b2fa793ba8312084b4baf85830dff88f4`
 - Upstream package version: `0.1.0`
-- Upstream package license declaration: `MIT`
+- Upstream package license declaration: `MIT` (the upstream `package.json` `license` field; the upstream repo ships no `LICENSE` file)
+- Upstream author: Boring Software Inc.
+- Docs & live demos: https://tripwire.sh/dither-kit
 - Imported: `2026-07-12`
 
 ## Local hardening in `laper-design`

@@ -2,6 +2,7 @@
  * [INPUT]: framer-motion (AnimatePresence, motion) · react · ./common-context · ./lib · ./palette · ./scales
  * [OUTPUT]: Tooltip (exported as ChartTooltip from laper-design/charts) · ChartTooltipProps · ChartTooltipRenderArgs
  * [POS]: packages/laper-design/src/charts/dither-kit/tooltip.tsx — floating hover tooltip for all dither charts
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

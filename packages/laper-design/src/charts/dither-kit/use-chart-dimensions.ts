@@ -2,6 +2,7 @@
  * [INPUT]: react (useLayoutEffect, useRef, useState) · ResizeObserver (SSR-safe)
  * [OUTPUT]: useChartDimensions -> { ref, size }
  * [POS]: packages/laper-design/src/charts/dither-kit/use-chart-dimensions.ts
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

@@ -1,5 +1,5 @@
 /**
- * [INPUT]: Receipt · Ticket · Keycap · CuteTag · CardEars · WoolRope · ElectricBorder · LetterPaper · A4PaperContainer · A4PaperStack · a4CardGeometry · HoneycombColorPicker · EntityChip · AvatarGenerator · ValuePill · CommandPalette · TableOfContents · AnimatedList · RecordsTable · SelectionCapsule · TextMorph · OrbitImages
+ * [INPUT]: Receipt · Ticket · Keycap · CuteTag · CardEars · WoolRope · LetterPaper · A4PaperContainer · A4PaperStack · a4CardGeometry · HoneycombColorPicker · EntityChip · AvatarGenerator · ValuePill · CommandPalette · TableOfContents · AnimatedList · RecordsTable · SelectionCapsule · TextMorph
  * [OUTPUT]: Subpath barrel for `laper-design/signature`
  * [POS]: packages/laper-design/src/signature/index.ts
  * [PROTOCOL]: Update this header on change.
@@ -80,8 +80,6 @@ export {
   type WoolRopeProps,
   type WoolEyeletProps,
 } from './WoolRope';
-
-export { ElectricBorder, type ElectricBorderProps } from './ElectricBorder';
 
 export { LetterPaper, type LetterPaperProps } from './LetterPaper';
 
@@ -225,9 +223,3 @@ export {
 } from './SelectionCapsule';
 
 export { TextMorph, type TextMorphProps } from './TextMorph';
-
-export {
-  OrbitImages,
-  type OrbitShape,
-  type OrbitImagesProps,
-} from './OrbitImages';

@@ -2,6 +2,7 @@
  * [INPUT]: ./polar (polarX, polarY) · ./polar-context (usePolarChart)
  * [OUTPUT]: RadarFrame SVG polygon rings, spokes, and axis labels
  * [POS]: packages/laper-design/src/charts/dither-kit/radar-frame.tsx
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

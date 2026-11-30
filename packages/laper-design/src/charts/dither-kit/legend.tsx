@@ -2,6 +2,7 @@
  * [INPUT]: ./common-context · ./lib · ./palette
  * [OUTPUT]: Legend interactive series legend + LegendProps
  * [POS]: packages/laper-design/src/charts/dither-kit/legend.tsx
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

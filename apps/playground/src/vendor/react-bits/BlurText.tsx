@@ -1,13 +1,15 @@
 /**
- * [INPUT]: framer-motion (motion, Transition) · react · ../utils (isWebKit, RENDER_CAPS)
+ * [INPUT]: framer-motion (motion, Transition) · react · laper-design/utils (isWebKit, RENDER_CAPS)
  * [OUTPUT]: BlurText component + BlurTextProps (word/character staggered reveal; strips heavy blur on WebKit)
- * [POS]: packages/laper-design/src/effects/BlurText.tsx
+ * [POS]: apps/playground/src/vendor/react-bits/BlurText.tsx — playground-only demo, excluded from the laper-design npm package
+ * [SOURCE]: adapted from React Bits "Blur Text" by David Haz — https://reactbits.dev/text-animations/blur-text
+ *           License: MIT + Commons Clause (see ./NOTICE.md). Never re-export from laper-design.
  * [PROTOCOL]: Update this header on change.
  */
 
 import { motion, type TargetAndTransition, type Transition } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { isWebKit, RENDER_CAPS } from '../utils';
+import { isWebKit, RENDER_CAPS } from 'laper-design/utils';
 
 export type BlurTextSnapshot = Record<string, string | number>;
 

@@ -2,6 +2,7 @@
  * [INPUT]: All dither-kit chart roots, series declarations, and shared chrome
  * [OUTPUT]: Internal vendor barrel for dither-kit
  * [POS]: packages/laper-design/src/charts/dither-kit/index.ts
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

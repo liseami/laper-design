@@ -1,7 +1,9 @@
 /**
  * [INPUT]: framer-motion (motion, useMotionValue, useAnimationFrame, useTransform) · react hooks
  * [OUTPUT]: ShinyText component + ShinyTextProps — sweeping metallic gradient sheen across inline text
- * [POS]: packages/laper-design/src/effects/ShinyText.tsx
+ * [POS]: apps/playground/src/vendor/react-bits/ShinyText.tsx — playground-only demo, excluded from the laper-design npm package
+ * [SOURCE]: adapted from React Bits "Shiny Text" by David Haz — https://reactbits.dev/text-animations/shiny-text
+ *           License: MIT + Commons Clause (see ./NOTICE.md). Never re-export from laper-design.
  * [PROTOCOL]: Update this header on change.
  */
 

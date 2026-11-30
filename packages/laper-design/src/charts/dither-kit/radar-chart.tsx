@@ -2,6 +2,7 @@
  * [INPUT]: ./polar-root · ./radar-canvas · ./radar-frame
  * [OUTPUT]: RadarChart · DitherRadarChartProps
  * [POS]: packages/laper-design/src/charts/dither-kit/radar-chart.tsx
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

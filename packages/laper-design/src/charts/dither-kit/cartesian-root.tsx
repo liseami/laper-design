@@ -2,6 +2,7 @@
  * [INPUT]: react · ./chart-context · ./common-context · ./dither-paint · ./lib · ./scales · ./use-chart-dimensions
  * [OUTPUT]: CartesianRootProps · CartesianChartBaseProps · CartesianRoot
  * [POS]: packages/laper-design/src/charts/dither-kit/cartesian-root.tsx — structural root for Area/Line/Bar charts
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

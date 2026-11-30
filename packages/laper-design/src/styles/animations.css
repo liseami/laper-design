@@ -143,7 +143,7 @@
   animation: ear-text-shimmer 0.75s ease-out 1;
 }
 
-/* CSS Houdini conic-gradient angle for ElectricBorder & SelectionCapsule */
+/* CSS Houdini conic-gradient angle for SelectionCapsule */
 @property --electric-angle {
   syntax: '<angle>';
   initial-value: 0deg;

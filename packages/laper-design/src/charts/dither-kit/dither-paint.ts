@@ -2,6 +2,7 @@
  * [INPUT]: ./palette (DitherSeed, rgb) · react (CSSProperties)
  * [OUTPUT]: DitherVariant · BloomPreset · BloomConfig · BloomInput · BAYER · paintColumn · resample · backingSize · bloomLayerStyle · easings · prefersReducedMotion
  * [POS]: packages/laper-design/src/charts/dither-kit/dither-paint.ts — Bayer ordered dithering pixel engine
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

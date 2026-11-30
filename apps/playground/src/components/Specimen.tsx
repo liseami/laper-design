@@ -1,8 +1,16 @@
+/**
+ * [INPUT]: CodeBlock from laper-design/ai; SegmentedControl from laper-design/primitives; cn from laper-design/utils; SourceCredit from ../credits
+ * [OUTPUT]: Specimen gallery frame, SectionHeader, SpecimenProps, SectionHeaderProps, SpecimenSurface
+ * [POS]: apps/playground/src/components/Specimen.tsx — shared frame for every playground section; renders third-party source credits under the title
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
+
 import { useState, type ReactNode } from 'react';
 import { Code2, Eye } from 'lucide-react';
 import { CodeBlock } from 'laper-design/ai';
 import { SegmentedControl } from 'laper-design/primitives';
 import { cn } from 'laper-design/utils';
+import type { SourceCredit } from '../credits';
 
 /* ═══════════════════════════════════════════════════════════════════════════
  * Specimen Contract (Shared across all gallery sections)
@@ -24,6 +32,8 @@ export interface SpecimenProps {
   importPath?: string;
   surface?: SpecimenSurface;
   code?: string;
+  /** Third-party origin of the demoed code, shown under the subtitle */
+  credits?: readonly SourceCredit[];
   controls?: ReactNode;
   children: ReactNode;
   className?: string;
@@ -97,6 +107,29 @@ export function SectionHeader({
   );
 }
 
+function CreditLine({ credits }: { credits: readonly SourceCredit[] }) {
+  return (
+    <p className="flex flex-wrap items-center gap-x-1.5 font-mono text-[11px] text-muted-foreground">
+      <span className="text-muted-foreground/70">Source</span>
+      {credits.map((credit, i) => (
+        <span key={credit.href} className="inline-flex items-center gap-1">
+          {i > 0 && <span aria-hidden="true">·</span>}
+          <a
+            href={credit.href}
+            target="_blank"
+            rel="noreferrer"
+            className="text-foreground underline decoration-hairline-strong underline-offset-2 hover:decoration-foreground"
+          >
+            {credit.name}
+          </a>
+          <span>by {credit.author}</span>
+          <span className="rounded bg-muted px-1 ring-1 ring-hairline">{credit.license}</span>
+        </span>
+      ))}
+    </p>
+  );
+}
+
 export function Specimen({
   id,
   index,
@@ -105,6 +138,7 @@ export function Specimen({
   importPath,
   surface = 'panel',
   code,
+  credits,
   controls,
   children,
   className,
@@ -138,6 +172,7 @@ export function Specimen({
               {subtitle}
             </p>
           )}
+          {credits && credits.length > 0 && <CreditLine credits={credits} />}
         </div>
 
         {(controls || hasCode) && (

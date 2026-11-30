@@ -2,6 +2,7 @@
  * [INPUT]: react · ./chart-context · ./common-context · ./dither-paint · ./lib · ./polar · ./polar-context · ./scales · ./use-chart-dimensions
  * [OUTPUT]: PolarRootProps · PolarChartBaseProps · PolarRoot
  * [POS]: packages/laper-design/src/charts/dither-kit/polar-root.tsx — structural root for Pie/Donut/Radar charts
+ * [SOURCE]: vendored from Boring-Software-Inc/dither-kit @5ac0029 (MIT) — https://github.com/Boring-Software-Inc/dither-kit · see ./VENDOR.md
  * [PROTOCOL]: Update this header on change.
  */
 

@@ -22,7 +22,6 @@ import {
   CommandPalette,
   CommandPaletteTrigger,
   CuteTag,
-  ElectricBorder,
   EntityChip,
   HoneycombColorPicker,
   Keycap,
@@ -64,6 +63,10 @@ import {
 import { Button, Input, SegmentedControl, Toggle } from 'laper-design/primitives';
 import { laperColors } from 'laper-design/tokens';
 import { SectionHeader, Specimen } from '../components/Specimen';
+import { reactBitsCredit } from '../credits';
+import { ElectricBorder } from '../vendor/react-bits';
+
+const TACTILE_CREDITS = [reactBitsCredit('Electric Border', 'animations/electric-border')] as const;
 
 /* ═══════════════════════════════════════════════════════════════════════════
  * Cinema Domain Fixtures
@@ -161,7 +164,8 @@ const KEYCAP_CODE = `import { Keycap, CuteTag } from 'laper-design/signature';
 <Keycap color="#E65100">⇧⏎</Keycap>
 <CuteTag>STAGE B</CuteTag>`;
 
-const TACTILE_CODE = `import { CardEars, WoolRope, WoolEyelet, LetterPaper, A4PaperStack, ElectricBorder } from 'laper-design/signature';
+const TACTILE_CODE = `import { CardEars, WoolRope, WoolEyelet, LetterPaper, A4PaperStack } from 'laper-design/signature';
+// ElectricBorder is a React Bits demo (playground-only, not in the npm package)
 
 // Match CardEars body with bg-background + border-border/50 for seamless concave fillets
 <CardEars activeFace={face} onSelect={setFace} doneFaces={done} faces={faces} />
@@ -848,6 +852,7 @@ export function SignatureSection() {
         importPath="laper-design/signature"
         surface="window"
         code={TACTILE_CODE}
+        credits={TACTILE_CREDITS}
       >
         <div className="grid gap-6 lg:grid-cols-2">
           {/* 1. CardEars — seamless bg-background body */}
